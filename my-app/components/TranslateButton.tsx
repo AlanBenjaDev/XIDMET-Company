@@ -103,7 +103,14 @@ export const diccionario = {
       p6Subtitulo: "Instalación Eléctrica y Domótica Domiciliaria",
       p6Descripcion: "Ingeniería de Instalación, Planos, Plan de Trabajo y Presupuesto",
       p6Texto: "Diseño y ejecución integral de instalación eléctrica según norma AEA 90364, plano unifilar y de planta, tablero general y seccional, y arquitectura domótica inteligente para residencia.",
-      btnVerDetalles: "Ver Plano, Plan y Presupuesto"
+      btnVerDetalles: "Ver Plano, Plan y Presupuesto",
+
+      // Proyecto 7
+      p7Nombre: "SEGURIDAD EDILICIA & PROTOCOLOS",
+      p7Subtitulo: "Plan de Evacuación: Subsuelo, PAICOR y Administración",
+      p7Descripcion: "Protocolo de Evacuación Escalonada y Esquema Técnico de Salida",
+      p7Texto: "Diseño e implementación de protocolo de desalojo seguro y escalonado ante emergencias, análisis de cuellos de botella en rampa exterior y señalización reglamentaria.",
+      btnVerEvacuacion: "Ver Protocolo y Plano de Evacuación"
     },
     performance: {
       titulo: "Ingeniería de precisión para un control total sin fallas.",
@@ -233,7 +240,14 @@ export const diccionario = {
       p6Subtitulo: "Residential Electrical Installation & Home Automation",
       p6Descripcion: "Installation Engineering, Blueprints, Work Plan & Budget",
       p6Texto: "Comprehensive design and execution of electrical installation per AEA 90364 standard, floor plan and unifilar blueprint, main/sub panels, and smart domotic architecture for residential home.",
-      btnVerDetalles: "View Blueprints, Plan & Budget"
+      btnVerDetalles: "View Blueprints, Plan & Budget",
+
+      // Project 7
+      p7Nombre: "BUILDING SAFETY & PROTOCOLS",
+      p7Subtitulo: "Evacuation Plan: Basement, PAICOR & Administration",
+      p7Descripcion: "Staggered Evacuation Protocol & Technical Exit Schematic",
+      p7Texto: "Design and execution of safe staggered evacuation protocol during emergencies, bottleneck analysis at the exterior ramp, and regulatory signage.",
+      btnVerEvacuacion: "View Evacuation Plan & Protocol"
     },
     performance: {
       titulo: "Precision engineering for total control without failures.",

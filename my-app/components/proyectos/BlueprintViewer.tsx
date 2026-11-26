@@ -28,134 +28,136 @@ export default function BlueprintViewer() {
   const ambientes: Record<AmbienteId, AmbienteInfo> = {
     dorm1: {
       id: 'dorm1',
-      nombre: isEn ? 'Bedroom 1 (North-West)' : 'Dormitorio 1 (Sup. Izquierda)',
-      circuito: 'C1 (ILUM) • C3 (TOMAS)',
-      area: '10.5 m²',
+      nombre: isEn ? 'Bedroom 1 (3.40 x 3.00 m)' : 'Dormitorio 1 (3,40 x 3,00 m)',
+      circuito: 'IUG • TUG2',
+      area: '10.2 m²',
       descripcion: isEn
-        ? 'Master bedroom with two-way lighting control (entrance and bedside) and perimeter double outlets.'
-        : 'Dormitorio principal con comando de luz en combinación (acceso y cabecera) y tomas perimetrales.',
+        ? 'Master bedroom (3.40 x 3.00 m) with 1 IUG ceiling LED luminaire 18W, 3 TUG wall outlets, and switch next to entrance door.'
+        : 'Dormitorio principal (3,40 x 3,00 m) con 1 boca IUG en techo (plafón LED 18 W luz cálida), 3 tomacorrientes TUG en circuito TUG2 y llave simple junto a la puerta de acceso.',
       iluminacion: [
-        isEn ? '1x Central ceiling luminaire (C1 - IUG)' : '1x Boca de iluminación central en techo (C1 - IUG)',
-        isEn ? '1x Two-way combination switch' : '1x Llave de combinación (encendido desde 2 puntos)',
+        isEn ? '1x Ceiling LED square luminaire 18W warm light (IUG)' : '1x Plafón LED cuadrado 18 W luz cálida Candela en techo a 2,40 m (IUG)',
+        isEn ? '1x Single-pole switch next to entrance door' : '1x Llave simple armada Kalop Civil 10 A junto a puerta de acceso (a 1,10 m)',
       ],
       tomas: [
-        isEn ? '2x Double TUG sockets (10A) on north and west walls' : '2x Bocas de tomacorriente doble TUG (10A) en muros superior e izquierdo',
+        isEn ? '3x TUG sockets (10A) on circuit TUG2' : '3x Bocas de tomacorriente TUG (10A) en circuito TUG2 (muros norte y oeste)',
       ],
       seguridad: [
-        isEn ? '1x Optical smoke detector linked to CEM Suri 500' : '1x Detector óptico de humo vinculado a central CEM Suri 500',
+        isEn ? '1x Magnetic opening sensor on window + PIR zone' : '1x Sensor magnético NC Integra en ventana + sensor de humo',
       ],
     },
     bano1: {
       id: 'bano1',
-      nombre: isEn ? 'Bathroom 1 (En-suite / Upper)' : 'Baño 1 (Medio-Superior)',
-      circuito: 'C1 (ILUM) • C3 (TOMAS)',
-      area: '3.8 m²',
+      nombre: isEn ? 'Bathroom 1 (2.00 x 1.70 m)' : 'Baño 1 (2,00 x 1,70 m)',
+      circuito: 'IUG • TUG2',
+      area: '3.4 m²',
       descripcion: isEn
-        ? 'Wet zone protected by 30mA differential breaker with single-pole lighting and vanity outlet.'
-        : 'Zona húmeda protegida por interruptor diferencial de 30 mA con iluminación de 1 efecto y toma junto a vanitory.',
+        ? 'Full bathroom with 1 IUG ceiling fixture 18W outside shower volume, 1 TUG socket, and single switch.'
+        : 'Baño 1 (2,00 x 1,70 m) con 1 boca IUG (plafón LED 18 W en techo a 2,40 m fuera del volumen de ducha) y 1 toma TUG en circuito TUG2.',
       iluminacion: [
-        isEn ? '1x Central moisture-rated luminaire (C1 - IUG)' : '1x Boca de iluminación central (C1 - IUG)',
-        isEn ? '1x Single-pole wall switch' : '1x Llave de 1 efecto en acceso',
+        isEn ? '1x Moisture-rated ceiling LED luminaire 18W (IUG)' : '1x Plafón LED cuadrado 18 W en techo fuera de ducha (IUG)',
+        isEn ? '1x Single-pole switch at entrance' : '1x Llave simple armada Kalop Civil junto a puerta',
       ],
       tomas: [
-        isEn ? '1x TUG socket (10A) protected by 30mA RCD' : '1x Boca de tomacorriente TUG (10A) protegida por diferencial 30 mA',
+        isEn ? '1x TUG socket (10A) on circuit TUG2 protected by 30mA RCD' : '1x Boca de tomacorriente TUG (10A) protegida por diferencial 30 mA (TUG2)',
       ],
       seguridad: [
-        isEn ? 'Equipotential grounding verification under AEA 90364' : 'Vinculación equipotencial a puesta a tierra según AEA 90364',
+        isEn ? '30mA high-sensitivity differential protection' : 'Protección diferencial Easy9 de alta sensibilidad 30 mA y puesta a tierra equipotencial',
       ],
     },
     bano2: {
       id: 'bano2',
-      nombre: isEn ? 'Bathroom 2 (Lower-Middle)' : 'Baño 2 (Medio-Inferior)',
-      circuito: 'C1 (ILUM) • C3 (TOMAS)',
-      area: '3.8 m²',
+      nombre: isEn ? 'Bathroom 2 (2.00 x 1.70 m)' : 'Baño 2 (2,00 x 1,70 m)',
+      circuito: 'IUG • TUG2',
+      area: '3.4 m²',
       descripcion: isEn
-        ? 'Secondary bathroom with independent single-pole lighting switch and RCD-protected socket.'
-        : 'Segundo baño con comando independiente de 1 efecto y tomacorriente protegido por diferencial.',
+        ? 'Second bathroom with 1 IUG ceiling fixture 18W outside shower volume, 1 TUG socket, and single switch.'
+        : 'Baño 2 (2,00 x 1,70 m) con 1 boca IUG en techo (plafón LED 18 W fuera de ducha) y 1 toma TUG en circuito TUG2.',
       iluminacion: [
-        isEn ? '1x Central luminaire (C1 - IUG)' : '1x Boca de iluminación central (C1 - IUG)',
-        isEn ? '1x Single-pole wall switch' : '1x Llave de 1 efecto en acceso',
+        isEn ? '1x Ceiling LED luminaire 18W (IUG)' : '1x Plafón LED cuadrado 18 W en techo a 2,40 m (IUG)',
+        isEn ? '1x Single-pole switch at entrance' : '1x Llave simple armada Kalop Civil junto a puerta',
       ],
       tomas: [
-        isEn ? '1x TUG socket (10A) next to access door' : '1x Boca de tomacorriente TUG (10A) junto a puerta de acceso',
+        isEn ? '1x TUG socket (10A) on circuit TUG2' : '1x Boca de tomacorriente TUG (10A) en circuito TUG2',
       ],
       seguridad: [
-        isEn ? '30mA life-protection differential coverage' : 'Cobertura diferencial de alta sensibilidad (30 mA)',
+        isEn ? '30mA life-protection differential coverage' : 'Protección diferencial 30 mA y jabalina de puesta a tierra R < 5 Ω',
       ],
     },
     dorm2: {
       id: 'dorm2',
-      nombre: isEn ? 'Bedroom 2 (South-West)' : 'Dormitorio 2 (Inf. Izquierda)',
-      circuito: 'C1 (ILUM) • C3 (TOMAS)',
-      area: '10.5 m²',
+      nombre: isEn ? 'Bedroom 2 (3.40 x 3.00 m)' : 'Dormitorio 2 (3,40 x 3,00 m)',
+      circuito: 'IUG • TUG2',
+      area: '10.2 m²',
       descripcion: isEn
-        ? 'Secondary bedroom with two-way combination switching and dual perimeter outlets.'
-        : 'Segundo dormitorio equipado con llave combinación y dos bocas de tomacorrientes en muros perimetrales.',
+        ? 'Secondary bedroom (3.40 x 3.00 m) with 1 IUG ceiling LED luminaire 18W, 3 TUG wall outlets, and switch next to entrance door.'
+        : 'Dormitorio 2 (3,40 x 3,00 m) con 1 boca IUG en techo (plafón LED 18 W luz cálida), 3 tomas TUG en circuito TUG2 y llave simple junto a puerta.',
       iluminacion: [
-        isEn ? '1x Central ceiling luminaire (C1 - IUG)' : '1x Boca de iluminación central en techo (C1 - IUG)',
-        isEn ? '1x Two-way combination switch' : '1x Llave de combinación',
+        isEn ? '1x Ceiling LED square luminaire 18W warm light (IUG)' : '1x Plafón LED cuadrado 18 W luz cálida Candela en techo (IUG)',
+        isEn ? '1x Single-pole switch next to door' : '1x Llave simple armada Kalop Civil junto a puerta',
       ],
       tomas: [
-        isEn ? '2x Double TUG sockets (10A) on west and south walls' : '2x Bocas de tomacorriente doble TUG (10A) en muros izquierdo e inferior',
+        isEn ? '3x TUG sockets (10A) on circuit TUG2' : '3x Bocas de tomacorriente TUG (10A) en circuito TUG2 (muros sur y oeste)',
       ],
       seguridad: [
-        isEn ? '1x Infrared motion sensor (PIR) interior zone' : '1x Sensor infrarrojo de movimiento (PIR) zona interior',
+        isEn ? '1x Optical smoke detector + magnetic window sensor' : '1x Detector óptico de humo + sensor magnético NC Integra en ventana',
       ],
     },
     social: {
       id: 'social',
-      nombre: isEn ? 'Living - Dining - Kitchen' : 'Estar - Comedor - Cocina',
-      circuito: 'C2 • C4 • C5 (TUE) • C6',
-      area: '37.4 m²',
+      nombre: isEn ? 'Living - Dining - Kitchen (3.90 x 9.00 m)' : 'Estar - Comedor - Cocina (3,90 x 9,00 m)',
+      circuito: 'IUG • TUG1 • TUE1 • TUE2',
+      area: '35.1 m²',
       descripcion: isEn
-        ? 'Main integrated social area with 6 ceiling luminaires, 7 TUG sockets, dedicated TUE lines for electric oven & A/C, and Main Panel (TPG).'
-        : 'Ambiente principal integrado con 6 bocas de luz en dos filas, 7 tomas TUG, líneas dedicadas TUE (horno y aire) y Tablero Principal (TPG).',
+        ? 'Integrated social area (3.90 x 9.00 m) with 3 IUG ceiling fixtures 18W, 7 TUG sockets + 2 fixed modules, 2-way combination lighting, and Main Distribution Panel.'
+        : 'Gran ambiente integrado (3,90 x 9,00 m): Estar (1 IUG, 2 TUG, 2 llaves combinación), Comedor (1 IUG, 2 TUG, 1 llave simple), Cocina (1 IUG, 3 TUG + 2 módulos fijos). Aloja Tablero Principal y Tablero Seccional.',
       iluminacion: [
-        isEn ? '6x Ceiling luminaires arranged in 2 symmetric rows (C2 - IUG)' : '6x Bocas de iluminación en techo en 2 filas de 3 (C2 - IUG)',
-        isEn ? '3x Double-pole switches on east wall (controlling interior, gallery & exterior)' : '3x Llaves de doble efecto en muro derecho (comandando interior, galería y exterior)',
+        isEn ? '3x Ceiling LED 18W fixtures: Living (warm), Dining (warm), Kitchen (neutral) (IUG)' : '3x Plafones LED 18 W: Estar (cálida, comb.), Comedor (cálida, simple), Cocina (neutra, simple) (IUG)',
+        isEn ? 'Hall connection: 1x Ceiling LED 18W + 2 two-way combination switches (IUG)' : 'Hall de paso: 1x Plafón LED 18 W con 2 llaves combinación en extremos (IUG)',
       ],
       tomas: [
-        isEn ? '7x Double TUG sockets (10A) across kitchen countertop, dining & living' : '7x Bocas de tomacorriente TUG (10A) en mesada de cocina, comedor y estar',
-        isEn ? '2x Dedicated TUE/ACU feeds (20A) for Electric Oven & Split A/C (C5)' : '2x Alimentaciones dedicadas TUE/ACU (20A) para Horno Eléctrico y Aire Acondicionado (C5)',
+        isEn ? '7x TUG sockets + 2 fixed appliance modules on circuit TUG1 (2,200 VA)' : '7x Bocas de tomas TUG + 2 módulos para electrodomésticos fijos de mesada en circuito TUG1 (2.200 VA)',
+        isEn ? '1x TUE socket for Cem Suri500 Alarm & Dahua XVR (circuit TUE1)' : '1x Toma TUE para central de alarma Cem Suri500 y XVR Dahua 4CH (circuito TUE1)',
       ],
       seguridad: [
-        isEn ? 'Main 12-Module Panel (TPG) + CEM Suri 500 Alarm + Dahua 4CH XVR (C6)' : 'Tablero Principal 12 Módulos (TPG) + Central CEM Suri 500 + XVR Dahua 4CH (C6)',
+        isEn ? 'Main Panel (DIN 4 mod) + Sub-Panel (12 mod) + Cem Suri500 Alarm + 4CH XVR' : 'Tablero Principal DIN 4 mod (Térmica 2x32A) + Tablero Seccional 12 mod (Diferencial 2x40A 30mA) + Alarma y CCTV',
       ],
     },
     galeria: {
       id: 'galeria',
-      nombre: isEn ? 'Semi-Covered Gallery' : 'Galería Semicubierta',
-      circuito: 'C2 (ILUM) • C4 (TOMAS)',
-      area: '26.0 m²',
+      nombre: isEn ? 'Semi-Covered Gallery (8.60 x 6.30 m)' : 'Galería Semicubierta (aprox. 8,6 m + 6,3 m frente)',
+      circuito: 'IUG • TUG1',
+      area: '45.9 m²',
       descripcion: isEn
-        ? 'Covered outdoor gallery with 2 ceiling luminaires and 2 weatherproof sockets on the dividing wall.'
-        : 'Galería semicubierta con 2 bocas de iluminación y 2 tomacorrientes exteriores sobre el muro divisor.',
+        ? 'Semi-covered outdoor gallery with 4 bidirectional LED GU10 wall sconces (at 2.20 m) commanded by 2 independent switches.'
+        : 'Galería semicubierta con 4 apliques exteriores bidireccionales de pared doble dicro LED GU10 (a 2,20 m) comandados por 2 llaves simples (una por frente este y una norte).',
       iluminacion: [
-        isEn ? '2x Semi-outdoor ceiling luminaires (C2 - IUG)' : '2x Bocas de iluminación en cielorraso de galería (C2 - IUG)',
+        isEn ? '4x Exterior bidirectional LED GU10 wall sconces at 2.20m (IUG)' : '4x Apliques exteriores bidireccionales doble dicro LED GU10 a 2,20 m de altura (IUG)',
+        isEn ? '2x Single-pole switches (one per front)' : '2x Llaves simples de comando (una para frente este y una para frente norte)',
       ],
       tomas: [
-        isEn ? '2x Weather-protected TUG sockets (10A) on south gallery wall' : '2x Bocas de tomacorriente TUG (10A) con tapa protectora en muro de galería',
+        isEn ? 'Outdoor perimeter connection point with weatherproof cover' : 'Conexión de tomas con tapas estancas herméticas para intemperie',
       ],
       seguridad: [
-        isEn ? '1x Dahua HD Bullet Camera covering gallery & rear access (C6)' : '1x Cámara Bullet HD Dahua cubriendo galería y acceso posterior (C6)',
+        isEn ? '2x Dahua 2MP bullet cameras covering east and north gallery perimeters' : '2x Cámaras Dahua bullet 2MP 1080p cubriendo frentes de galería',
       ],
     },
     exterior: {
       id: 'exterior',
-      nombre: isEn ? 'Front Entrance & Automatic Gate' : 'Acceso Exterior & Portón Automático',
-      circuito: 'C2 (ILUM) • C6 (ACU)',
-      area: 'Perímetro',
+      nombre: isEn ? 'Entrance, Gate & Water Pump' : 'Ingreso, Portón Automático y Bomba',
+      circuito: 'IUG • TUE1 • TUE2',
+      area: 'Perímetro Exterior',
       descripcion: isEn
-        ? 'Exterior entrance luminaire, automated sliding gate motor on dedicated circuit C6, and water tank level automation.'
-        : 'Luminaria exterior de acceso, automatización de portón en circuito exclusivo C6 y control de nivel de tanque.',
+        ? 'Entrance luminaire, automatic sliding gate motor SEG CH600 1/3 HP (TUE1), and Lüsqtoff 0.5 HP booster pump with automatic float (TUE2).'
+        : 'Aplique bidireccional de ingreso (IUG), motorreductor de portón corredizo SEG CH600 1/3 HP con fotocélulas en TUE1, y bomba elevadora Lüsqtoff 0,5 HP con flotante Metaplast en TUE2.',
       iluminacion: [
-        isEn ? '1x Exterior entrance wall/ceiling luminaire (C2 - IUG)' : '1x Boca de iluminación exterior sobre acceso derecho (C2 - IUG)',
+        isEn ? '1x Exterior bidirectional LED GU10 sconce at main entrance wall at 2.20m (IUG)' : '1x Aplique exterior bidireccional doble dicro LED GU10 a 2,20 m en ingreso (IUG)',
       ],
       tomas: [
-        isEn ? '1x Dedicated ACU feeder (2.5 mm²) for Automatic Gate Motor (C6)' : '1x Alimentación exclusiva ACU (2,5 mm²) para Motor de Portón Automático (C6)',
+        isEn ? '1x Dedicated TUE socket for SEG CH600 1/3 HP gate motor (circuit TUE1)' : '1x Toma TUE exclusivo para motor de portón corredizo SEG CH600 1/3 HP (circuito TUE1)',
+        isEn ? '1x Dedicated TUE socket for Lüsqtoff 0.5 HP water pump (circuit TUE2)' : '1x Toma TUE exclusivo para bomba periférica Lüsqtoff 0,5 HP monofásica (circuito TUE2)',
       ],
       seguridad: [
-        isEn ? '2x Exterior Dahua CCTV cameras + Water tank level float sensor (C6)' : '2x Cámaras exteriores Dahua + Sensor de nivel de tanque elevado (C6)',
+        isEn ? '2x Dahua CCTV cameras + Safety photocells + Automatic tank level float Metaplast' : '2x Cámaras Dahua bullet + Fotocélulas anti-aplastamiento en portón + Flotante automático en tanque',
       ],
     },
   }
@@ -230,8 +232,8 @@ export default function BlueprintViewer() {
             <div className="flex items-center gap-2">
               <h3 className="text-sm sm:text-base font-bold text-white">
                 {isEn
-                  ? 'Electrical & Security Floor Plan (66 m² + 26 m² Gallery)'
-                  : 'Plano de Distribución Eléctrica & Seguridad (66 m² + 26 m² Galería)'}
+                  ? 'Electrical & Security Floor Plan (94 m² • Electrification Level MEDIO)'
+                  : 'Plano de Distribución Eléctrica & Seguridad (94 m² • Grado MEDIO)'}
               </h3>
               <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30">
                 PLANO REAL CAD
@@ -239,8 +241,8 @@ export default function BlueprintViewer() {
             </div>
             <p className="text-xs text-slate-400">
               {isEn
-                ? '13 Lighting Outlets (IUG) • 15 Sockets (TUG) • Dedicated TUE/ACU Lines'
-                : '13 Bocas de Iluminación (IUG) • 15 Tomacorrientes (TUG) • Líneas Dedicadas TUE/ACU'}
+                ? '13 Lighting Outlets (IUG) • 15 Sockets (TUG + 2 modules) • 3 Dedicated TUE Lines'
+                : '13 Bocas de Iluminación (IUG) • 15 Tomacorrientes (TUG + 2 módulos) • 3 Líneas Dedicadas TUE'}
             </p>
           </div>
         </div>

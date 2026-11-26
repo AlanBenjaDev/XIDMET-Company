@@ -90,6 +90,20 @@ export default function Projects() {
         'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
       ]
+    },
+    {
+      id: 'plan-evacuacion',
+      title: t.proyectos.p7Subtitulo || 'Plan de Evacuación: Subsuelo, PAICOR y Administración',
+      subtitle: t.proyectos.p7Descripcion || 'Protocolo de Evacuación Escalonada y Esquema Técnico de Salida',
+      description: t.proyectos.p7Texto || 'Diseño e implementación de protocolo de desalojo seguro y escalonado ante emergencias, análisis de cuellos de botella en rampa exterior y señalización reglamentaria.',
+      category: t.proyectos.p7Nombre || 'SEGURIDAD EDILICIA & PROTOCOLOS',
+      tags: ['Protocolo de Evacuación', 'Mapa Interactivo', 'Cuello de Botella', 'Rampa Exterior', 'PAICOR', 'Subsuelo'],
+      link: '/proyectos/plan-evacuacion', 
+      icon: 'mdi:exit-run',
+      images: [
+        'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1541888946425-d0fbb186f5f8?auto=format&fit=crop&w=1200&q=80',
+      ]
     }
   ]
 
@@ -197,6 +211,8 @@ export default function Projects() {
                     <span>
                       {p.id === 'instalacion-domotica'
                         ? (t.proyectos.btnVerDetalles || "Ver Plano, Plan y Presupuesto")
+                        : p.id === 'plan-evacuacion'
+                        ? (t.proyectos.btnVerEvacuacion || "Ver Protocolo y Plano")
                         : t.proyectos.btnExplorar}
                     </span>
                     <Icon icon="mdi:arrow-right" className="group-hover/btn:translate-x-2 transition-transform text-base" />

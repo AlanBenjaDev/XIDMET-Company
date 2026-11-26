@@ -19,22 +19,22 @@ function ProjectDetailContent() {
     {
       icon: 'mdi:home-analytics',
       label: isEn ? 'Surface Area' : 'Superficie',
-      value: isEn ? '66 m² Covered + 26 m² Gallery' : '66 m² Cubiertos + 26 m² Galería',
+      value: isEn ? '94 m² (71.4 m² indoor + 45.9 m² gallery/2)' : '94 m² (71,4 m² cub. + 45,9 m² semicub./2)',
     },
     {
       icon: 'mdi:flash',
       label: isEn ? 'Electrical Supply' : 'Suministro',
-      value: isEn ? 'Single-Phase 220V (6 Circuits)' : 'Monofásico 220V (Grado Medio - 6 Ctos)',
+      value: isEn ? 'Single-Phase 220V (Medium Level - 5 Circuits)' : 'Monofásico 220V (Grado MEDIO - 5 Ctos)',
     },
     {
       icon: 'mdi:shield-check',
       label: isEn ? 'Regulations' : 'Normativa',
-      value: 'AEA 90364 / Ley 10.281 (ERSeP)',
+      value: 'AEA 90364-7-770 / Ley 10.281 (ERSeP)',
     },
     {
       icon: 'mdi:cctv',
       label: isEn ? 'Security & Automation' : 'Seguridad & Control',
-      value: 'CEM Suri 500 + XVR Dahua 4CH',
+      value: 'CEM Suri 500 + Dahua 4CH + Portón SEG',
     },
     {
       icon: 'mdi:calendar-clock',
