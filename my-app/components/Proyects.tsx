@@ -93,11 +93,11 @@ export default function Projects() {
     },
     {
       id: 'plan-evacuacion',
-      title: t.proyectos.p7Subtitulo || 'Plan de Evacuación: Subsuelo, PAICOR y Administración',
+      title: t.proyectos.p7Subtitulo || 'Plan de Evacuación: Subsuelo, Laboratorio y Administración',
       subtitle: t.proyectos.p7Descripcion || 'Protocolo de Evacuación Escalonada y Esquema Técnico de Salida',
-      description: t.proyectos.p7Texto || 'Diseño e implementación de protocolo de desalojo seguro y escalonado ante emergencias, análisis de cuellos de botella en rampa exterior y señalización reglamentaria.',
+      description: t.proyectos.p7Texto || 'Protocolo de desalojo seguro y escalonado ante emergencias: vía primaria por pasillo hacia la rampa ascendente que dobla hacia el Playón de Educación Física (afueras del colegio), control de cuellos de botella y brigada.',
       category: t.proyectos.p7Nombre || 'SEGURIDAD EDILICIA & PROTOCOLOS',
-      tags: ['Protocolo de Evacuación', 'Mapa Interactivo', 'Cuello de Botella', 'Rampa Exterior', 'PAICOR', 'Subsuelo'],
+      tags: ['Protocolo de Evacuación', 'Mapa Interactivo', 'Cuello de Botella', 'Rampa Ascendente', 'Subsuelo', 'Playón Deportivo'],
       link: '/proyectos/plan-evacuacion', 
       icon: 'mdi:exit-run',
       images: [

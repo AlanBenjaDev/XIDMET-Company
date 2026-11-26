@@ -14,7 +14,7 @@ export default function Equipo() {
       especialidad: isEn
         ? 'IoT Architecture / Programming & Direction'
         : 'Arquitectura IoT / Programación & Dirección',
-      cvUrl: '/cv/CV-Alan-Andrada.pdf',
+      cvUrl: 'https://drive.google.com/file/d/1x8S0qJGCuu_SinQg5ije0OeSHFAamtpG/view?usp=drive_link',
       icon: 'mdi:shield-crown-outline',
       highlight: true,
     },
@@ -38,7 +38,7 @@ export default function Equipo() {
       nombre: 'Mia Rodriguez',
       rol: t.equipo.rolMia, // "LÍDER DE DISEÑO VISUAL"
       especialidad: isEn ? 'UI/UX & Visual Identity' : 'Diseño UI/UX & Identidad',
-      cvUrl: '/cv/CV-Mia-Rodriguez.pdf',
+      cvUrl: 'https://drive.google.com/file/d/1j1b-0z_FHTRsl3iDpsRbJ60m_Cnm93EC/view?usp=drive_link',
       icon: 'mdi:palette-outline',
       highlight: false,
     },
@@ -46,7 +46,7 @@ export default function Equipo() {
       nombre: 'Joaquin Ferreyra',
       rol: t.equipo.rolJoaquin, // "PRUEBAS DE CALIDAD (QA)"
       especialidad: isEn ? 'Testing & AEA Compliance' : 'Ensayos & Normativa AEA',
-      cvUrl: '/cv/CV-Joaquin-Ferreyra.pdf',
+      cvUrl: 'https://drive.google.com/file/d/13wIs3hhPCbeSzrXyG-UcAiKEoqZ5TSwb/view?usp=drive_link',
       icon: 'mdi:check-decagram-outline',
       highlight: false,
     },
@@ -54,7 +54,7 @@ export default function Equipo() {
       nombre: 'Maximo Ceballos',
       rol: t.equipo.rolMaximo, // "TÉCNICO ESPECIALISTA"
       especialidad: isEn ? 'Automation & Gate Motors' : 'Automatización & Portones',
-      cvUrl: '/cv/CV-Maximo-Ceballos.pdf',
+      cvUrl: 'https://drive.google.com/file/d/1xc23vPFDwGvYAVQBhvYmaUyxAK0WP4g1/view?usp=drive_link',
       icon: 'mdi:cogs',
       highlight: false,
     },

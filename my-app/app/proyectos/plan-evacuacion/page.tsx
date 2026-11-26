@@ -14,34 +14,42 @@ function PlanEvacuacionContent() {
 
   const technicalBadges = [
     {
-      icon: 'mdi:timer-outline',
-      label: isEn ? 'Max Evacuation Time' : 'Tiempo Estimado Desalojo',
-      value: isEn ? '< 2m 30s (Total Clearance)' : '< 2m 30s (Despeje Total)',
-    },
-    {
-      icon: 'mdi:account-multiple-check-outline',
-      label: isEn ? 'Total Sector Capacity' : 'Aforo Máximo Sector',
-      value: isEn ? '120 - 150 Occupants' : '120 - 150 Personas',
-    },
-    {
       icon: 'mdi:stairs-down',
       label: isEn ? 'Evacuation Structure' : 'Metodología',
       value: isEn ? '3-Stage Staggered Protocol' : 'Desalojo Escalonado en 3 Fases',
     },
     {
-      icon: 'mdi:arrow-decision-outline',
+      icon: 'mdi:routes',
       label: isEn ? 'Primary Escape Path' : 'Vía de Escape Primaria',
-      value: isEn ? 'Central Axis & Exterior Ramp' : 'Eje Central & Rampa Exterior',
-    },
-    {
-      icon: 'mdi:alert-octagon-outline',
-      label: isEn ? 'Critical Bottleneck' : 'Punto Crítico Neurálgico',
-      value: isEn ? 'Zero-Stopping Zone at Secretariat' : 'Desemboque Frente a Secretaría',
+      value: isEn
+        ? 'Corridor to the ramp and onwards to the assembly point'
+        : 'Pasillo hacia la rampa y luego seguir hacia el punto de reunión',
     },
     {
       icon: 'mdi:flag-checkered',
       label: isEn ? 'Safe Assembly Point' : 'Punto de Encuentro',
-      value: isEn ? 'Open Exterior Courtyard' : 'Patio Exterior Despejado',
+      value: isEn
+        ? 'Physical Education Sports Field (Outside the school)'
+        : 'Playón de Educación Física (Afueras del colegio)',
+    },
+    {
+      icon: 'mdi:alert-octagon-outline',
+      label: isEn ? 'Critical Bottleneck' : 'Punto Crítico Neurálgico',
+      value: isEn ? 'Zero-Stopping Zone at Secretariat' : 'Desemboque Frente a Secretaría (No Detenerse)',
+    },
+    {
+      icon: 'mdi:floor-plan',
+      label: isEn ? 'Basement Classrooms' : 'Aulas en Subsuelo',
+      value: isEn
+        ? 'Comunicaciones & 5to C (Facing each other)'
+        : 'Comunicaciones y 5to C (Una al frente de la otra)',
+    },
+    {
+      icon: 'mdi:home-floor-2',
+      label: isEn ? 'Upper Floor Level' : 'Nivel Superior',
+      value: isEn
+        ? 'Direction & Secretariat (Located Upstairs)'
+        : 'Dirección y Secretaría (Ubicada Arriba)',
     },
   ]
 
@@ -49,79 +57,76 @@ function PlanEvacuacionContent() {
     {
       step: '01',
       title: isEn
-        ? 'Step 1: Communications Classroom (11) – Initial Basement Clearance'
-        : 'Paso 1: Aula de Comunicaciones (11) – Despeje inicial del subsuelo',
+        ? 'Step 1: Communications Classroom – Initial Basement Clearance'
+        : 'Paso 1: Aula de Comunicaciones – Despeje inicial del subsuelo',
       badge: isEn ? 'Priority 1 • Immediate' : 'Prioridad 1 • Inmediata',
-      time: '0:00 - 0:45 min',
       icon: 'mdi:numeric-1-circle',
       color: 'emerald',
       action: isEn
-        ? 'Sounding of the emergency siren. Because Classroom 11 is the deepest point in the underground basement, its occupants initiate the immediate staggered evacuation first. Students exit in single file through the side door and march along the central corridor toward the ramp before adjacent classrooms merge into the traffic flow.'
-        : 'Activación de la alarma sonora y lumínica. Por ser el aula ubicada en el punto más profundo del subsuelo, sus ocupantes inician la evacuación de forma inmediata y prioritaria. Los alumnos salen en fila india por la puerta lateral y avanzan con paso firme por el pasillo central hacia la rampa, evitando que los cursos posteriores bloqueen su salida.',
+        ? 'Sounding of the emergency alert. Communications Classroom, located in the basement directly facing 5th C, initiates the staggered clearance first. Joaquin Ferreyra and Maximo Ceballos evacuated the Communications Classroom in an orderly single file into the central corridor towards the ramp.'
+        : 'Activación de la alarma de emergencia. El Aula de Comunicaciones, situada en el subsuelo exactamente al frente de 5to C, inicia el desalojo inicial prioritario. Joaquin Ferreyra y Maximo Ceballos evacuaron el Aula de Comunicaciones en fila india por el pasillo central rumbo a la rampa antes de que se incorporen los demás cursos.',
       checklist: isEn
         ? [
-            'Teacher leads the group in single file',
-            'Leave heavy backpacks and personal belongings behind',
-            'Check that windows and lateral vents are closed',
-            'Advance directly down the central corridor toward the ramp',
+            'Joaquin Ferreyra and Maximo Ceballos led and evacuated Communications Classroom',
+            'March in single file through the central basement corridor',
+            'Direct access to the ascending ramp',
+            'Maintain continuous pace without stopping at intersections',
           ]
         : [
-            'El docente guía encabeza la fila y mantiene el ritmo de marcha',
-            'Se dejan mochilas y objetos pesados para agilizar el paso',
-            'Verificación visual rápida de aula vacía antes de salir',
-            'Avance directo por el pasillo central sin detenerse',
+            'Joaquin Ferreyra y Maximo Ceballos evacuaron el Aula de Comunicaciones',
+            'Marcha en fila india por el eje central del subsuelo',
+            'Paso directo rumbo a la rampa de ascenso',
+            'Continuar la marcha sin detenerse en los cruces',
           ],
     },
     {
       step: '02',
       title: isEn
-        ? 'Step 2: 5th Grade "B" (12) & PAICOR Dining Hall – Central Axis & Ramp Flow'
-        : 'Paso 2: Aula de 5° B (12) y sector PAICOR – Descenso por eje central y rampa',
+        ? 'Step 2: 5th Grade "C", Laboratory & Cleaning Staff – Central Corridor & Ramp'
+        : 'Paso 2: Aula de 5to C, Laboratorio y Limpieza – Descenso y rampa',
       badge: isEn ? 'Priority 2 • Staggered' : 'Prioridad 2 • Escalonada',
-      time: '0:45 - 1:30 min',
       icon: 'mdi:numeric-2-circle',
       color: 'amber',
       action: isEn
-        ? 'As soon as the group from Classroom 11 passes their respective doorways, students from Classroom 12 (5th B), adjacent workshop, and the PAICOR dining hall and kitchen merge into the central corridor. Kitchen staff triggers the emergency gas shutoff. The column descends along the central axis and seamlessly enters the ramp keeping to the right.'
-        : 'Inmediatamente después de que el contingente del Aula 11 sobrepasa el frente de sus puertas, los alumnos de 5° B (Aula 12), taller técnico y todo el alumnado y personal del comedor PAICOR se integran ordenadamente a la columna central. El personal de cocina acciona la válvula de corte de gas. El flujo desciende por el eje central y empalma la rampa manteniendo estrictamente la derecha.',
+        ? 'Following Communications along the hallway, Federico Sanchez and Alan Andrada evacuated the 5th Grade C classroom (facing Communications in the basement). In the adjacent Laboratory there was nobody inside because the 7th grade students were conducting the evacuation drill. Concurrently, Mia Rodriguez evacuated the cleaning staff from service facilities and restrooms, joining the ascending flow along the right lane of the ramp.'
+        : 'Tras el paso de Comunicaciones por el pasillo, Federico Sanchez y Alan Andrada evacuaron el Aula de 5to C (ubicada en subsuelo al frente de Comunicaciones). En el Laboratorio contiguo no había nadie porque los alumnos de 7mo año éramos quienes estábamos realizando el simulacro de evacuación. Al mismo tiempo, Mia Rodriguez evacuó a las de Limpieza en dependencias y baños de subsuelo, marchando en columna continua por la derecha hacia la rampa.',
       checklist: isEn
         ? [
-            'Synchronized entry into the corridor after Classroom 11 has passed',
-            'PAICOR staff activates emergency gas and appliance shutoff valves',
-            'Keep to the right lane along the entire corridor length',
-            'Continuous brisk walking with zero running or jostling',
+            'Federico Sanchez and Alan Andrada evacuated the 5th Grade classroom',
+            'Laboratory was unoccupied as 7th grade students were leading the drill',
+            'Mia Rodriguez evacuated all cleaning and auxiliary staff from the basement',
+            'Ascent along the right side of the ramp: the ramp turns and continues climbing',
           ]
         : [
-            'Incorporación sincronizada al pasillo tras el paso del contingente del Aula 11',
-            'Accionamiento de válvula de corte rápido de gas y campana en cocina PAICOR',
-            'Mantenimiento estricto del carril derecho en todo el trayecto',
-            'Caminata enérgica continua: terminantemente prohibido correr o empujar',
+            'Federico Sanchez y Alan Andrada evacuaron el Aula de 5to',
+            'En el Laboratorio no había nadie: los de 7mo hacíamos el simulacro',
+            'Mia Rodriguez evacuó a las de Limpieza y personal auxiliar',
+            'Ascenso pegado al margen derecho de la rampa (que dobla y sigue subiendo)',
           ],
     },
     {
       step: '03',
       title: isEn
-        ? 'Step 3: Administration & Secretariat – Final Sweeping & Lock-Out'
-        : 'Paso 3: Dirección y Secretaría – Verificación final y evacuación de cierre',
+        ? 'Step 3: Administration & Secretariat (Upstairs) – Clearance & Final Sweep'
+        : 'Paso 3: Dirección y Secretaría (Arriba) – Verificación y cierre',
       badge: isEn ? 'Priority 3 • Final Verification' : 'Prioridad 3 • Cierre y Control',
-      time: '1:30 - 2:15 min',
       icon: 'mdi:numeric-3-circle',
       color: 'sky',
       action: isEn
-        ? 'Administrative and management personnel oversee the final sweep of all basement rooms, restrooms, and kitchen facilities. They carry the emergency attendance logs and visitor records, execute the master power cutoff at the main electrical board, lock external doors, and evacuate as the rear guard toward the safe assembly point.'
-        : 'El equipo directivo y personal de secretaría ejecuta el barrido final de verificación en aulas de subsuelo, sanitarios y cocina para garantizar que no quede ningún alumno rezagado. Retiran las planillas de asistencia y libros de actas, ejecutan el corte general de suministro en el tablero eléctrico principal y evacúan como retaguardia de cierre hacia el patio exterior.',
+        ? 'Direction and Secretariat are located upstairs, directly in front of where the ramp rises. Ignacio Gonzales controlled that nobody remained in the basement corridor to evacuate Direction and Secretariat. Once verified that the basement and offices were empty, all members retreated safely towards the assembly point.'
+        : 'Dirección y Secretaría se encuentran arriba, al frente del desemboco de la rampa. Ignacio Gonzales controló minuciosamente que no quede nadie en el pasillo del subsuelo para proceder a evacuar a los de Dirección y Secretaría. Una vez corroborado el desalojo total, se avanzó en bloque hacia el punto de reunión exterior.',
       checklist: isEn
         ? [
-            'Inspection sweep of restrooms, storage closets, and secondary rooms',
-            'Retrieval of student attendance logs and emergency contact binder',
-            'De-energization of the main distribution switchboard',
-            'Final egress and headcount verification at the exterior assembly zone',
+            'Ignacio Gonzales checked the entire basement corridor was completely empty',
+            'Evacuation of Direction and Secretariat upstairs authorized and executed',
+            'Final safety sweep and main power/gas cutoff',
+            'Group march towards the Physical Education Sports Field outside the school',
           ]
         : [
-            'Inspección y barrido de baños, depósitos y aulas de subsuelo',
-            'Retiro de carpetas de asistencia de alumnos y personal docente',
-            'Corte del interruptor termomagnético general en el tablero de distribución',
-            'Evacuación de retaguardia y cotejo de presentes en el patio exterior seguro',
+            'Ignacio Gonzales controló que no quede nadie en el pasillo del subsuelo',
+            'Evacuación autorizada y realizada para el personal de Dirección y Secretaría (arriba)',
+            'Cierre de dependencias y corte preventivo de suministros',
+            'Traslado unificado hasta el Playón de Educación Física en las afueras del colegio',
           ],
     },
   ]
@@ -130,16 +135,24 @@ function PlanEvacuacionContent() {
     {
       type: 'critical',
       badge: isEn ? 'STRICT REGULATION #1' : 'NORMA CRÍTICA OBLIGATORIA 01',
-      title: isEn ? 'Keep to the Right on the Ramp' : 'Mantener la Derecha en la Rampa',
+      title: isEn
+        ? 'Keep to the Right on the Ramp (The Ramp Turns and Keeps Climbing)'
+        : 'Mantener la Derecha en la Rampa (Dobla y Continúa Subiendo)',
       icon: 'mdi:arrow-right-bold-circle-outline',
       color: 'emerald',
       desc: isEn
-        ? 'During the ascent along the curved/slanted ramp toward the outside, all occupants MUST strictly walk in single file on the right side. This maintains an uninterrupted exit flow and keeps the left side clear for incoming emergency responders, firefighters, or first-aid teams.'
-        : 'Durante todo el tránsito por la rampa curva e inclinada hacia el exterior, es OBLIGATORIO circular pegado al margen derecho. Esta disposición previene caídas y tropiezos en el desnivel, acelera el caudal de desocupación y deja el carril izquierdo libre para el ingreso táctico de brigadistas, bomberos y rescatistas.',
+        ? 'The ramp connects the basement to the upper level in front of Secretariat, turns in a switchback, and keeps climbing toward the outside. All occupants MUST stay strictly on the right side. This ensures continuous upward flow and leaves the left side clear for brigade members and rescuers.'
+        : 'La rampa salva el desnivel desde el subsuelo hasta la planta alta frente a Secretaría, dobla y continúa subiendo hacia las afueras del colegio. Es OBLIGATORIO circular siempre por el carril derecho. Esta disposición permite una marcha continua y fluida, dejando la mano izquierda libre para socorristas y brigadistas.',
       rules: [
-        isEn ? 'Right side: Continuous ascending evacuation' : 'Carril derecho: Ascenso continuo de evacuación del alumnado',
-        isEn ? 'Left side: Clear zone for emergency brigade and firefighters' : 'Carril izquierdo: Vía despejada para socorristas y bomberos',
-        isEn ? 'Firm grip on the safety handrail where applicable' : 'Uso continuo del pasamanos perimetral para evitar tropiezos',
+        isEn
+          ? 'Right lane: Continuous ascending evacuation flow'
+          : 'Carril derecho: Ascenso continuo del alumnado y personal',
+        isEn
+          ? 'The ramp bends at the corner and continues rising toward the exterior'
+          : 'La rampa dobla en la curva y continúa subiendo hacia la salida exterior',
+        isEn
+          ? 'Head directly toward the Physical Education Sports Field outside'
+          : 'Continuar la marcha directa hacia el Playón de Educación Física (afueras del colegio)',
       ],
     },
     {
@@ -151,48 +164,56 @@ function PlanEvacuacionContent() {
       icon: 'mdi:alert-octagon',
       color: 'rose',
       desc: isEn
-        ? 'The intersection where the central basement corridor empties in front of the Administration & Secretariat office to meet the ramp is the highest-risk choke point. Stopping, waiting for classmates, or lingering here causes instant human bottlenecks and crushing hazards.'
-        : 'El área donde confluye el final del pasillo central con el nacimiento de la rampa frente al edificio de Dirección y Secretaría constituye el cuello de botella más vulnerable de toda la infraestructura. Está TERMINANTEMENTE PROHIBIDO frenar, esperar a compañeros o detenerse en este desemboque. El tránsito debe ser continuo hasta el patio exterior.',
+        ? 'The area where the central basement corridor meets the foot of the ramp right in front of Direction and Secretariat (located upstairs) is a critical choke point. Stopping, waiting for classmates, or creating groups here causes severe bottlenecking and crush hazards. Keep walking forward smoothly.'
+        : 'El área donde confluye el final del pasillo del subsuelo con el inicio de la rampa frente al edificio de Dirección y Secretaría (ubicada arriba) es un cuello de botella crítico. Queda TERMINANTEMENTE PROHIBIDO frenarse, esperar a compañeros o congregarse en este desemboque. El tránsito debe ser continuo hasta el playón exterior.',
       rules: [
-        isEn ? 'Zero stopping tolerance in the red hatched bottleneck zone' : 'Tolerancia cero a detenciones en el área achurada roja',
-        isEn ? 'Keep moving forward directly onto the ramp without pauses' : 'Paso firme y fluido directamente hacia el carril de la rampa',
-        isEn ? 'Gatherings and headcount only take place in the exterior courtyard' : 'Las agrupaciones y recuentos solo se realizan en el patio seguro',
+        isEn ? 'Zero stopping tolerance in the red hatched bottleneck zone' : 'Tolerancia cero a detenciones en el área achurada de Secretaría',
+        isEn ? 'Keep moving forward directly onto the ramp without pauses' : 'Paso firme y fluido directamente hacia el carril ascendente de la rampa',
+        isEn
+          ? 'Regrouping and attendance checks only occur at the Physical Education Sports Field'
+          : 'El recuento y reagrupamiento se efectúa únicamente en el Playón de Educación Física',
       ],
     },
   ]
 
   const brigadeRoles = [
     {
-      role: isEn ? 'Evacuation General Coordinator' : 'Coordinador General de Emergencia',
-      officer: isEn ? 'School Principal / Vice-Principal' : 'Dirección / Vicedirección',
-      icon: 'mdi:account-tie-hat',
+      officers: 'Federico Sanchez y Alan Andrada',
+      role: isEn ? 'Evacuated 5th Grade Classroom' : 'Evacuaron Aula 5to (5to C)',
+      icon: 'mdi:account-group',
+      level: isEn ? 'Basement Level • In front of Communications' : 'Nivel Subsuelo • Al frente de Comunicaciones',
       tasks: isEn
-        ? 'Authorizes the general evacuation order, coordinates with Civil Defense / Firefighters, and receives final clearance reports.'
-        : 'Declara la emergencia general, da aviso al 911 / Bomberos / Defensa Civil y recibe el informe del censo de evacuados en el patio.',
+        ? 'Coordinated and led the evacuation of 5th Grade students from the basement, ensuring disciplined single-file movement into the central corridor towards the ramp.'
+        : 'Evacuaron a los alumnos del Aula de 5to en el subsuelo (ubicada al frente del Aula de Comunicaciones), coordinando la fila india hacia el eje del pasillo central rumbo a la rampa.',
     },
     {
-      role: isEn ? 'Classroom Evacuation Leaders' : 'Líderes de Desalojo de Aulas',
-      officer: isEn ? 'Teachers in charge of Aula 11, 12 and Workshops' : 'Docentes a cargo de Aula 11, 12 y Talleres',
-      icon: 'mdi:human-male-board',
+      officers: 'Joaquin Ferreyra y Maximo Ceballos',
+      role: isEn ? 'Evacuated Communications Classroom' : 'Evacuaron Aula de Comunicaciones',
+      icon: 'mdi:broadcast',
+      level: isEn ? 'Basement Level • In front of 5th C' : 'Nivel Subsuelo • Al frente de 5to C',
       tasks: isEn
-        ? 'Direct the classroom group in single file, maintain calm, guide the flow down the central corridor, and conduct attendance check.'
-        : 'Organizan a su grupo en fila india, regulan la velocidad de marcha hacia el pasillo, evitan que corran y pasan lista en el punto seguro.',
+        ? 'Initiated the immediate staggered clearance of Communications Classroom in the basement, guiding students orderly down the central axis.'
+        : 'Iniciaron el desalojo de prioridad del Aula de Comunicaciones en el subsuelo, guiando la salida rápida y ordenada de los alumnos hacia el pasillo central.',
     },
     {
-      role: isEn ? 'PAICOR Sector & Kitchen Brigade' : 'Brigadista de Sector PAICOR y Cocina',
-      officer: isEn ? 'Head Kitchen Staff & Hall Assistants' : 'Responsable de Cocina y Auxiliares PAICOR',
-      icon: 'mdi:chef-hat',
+      officers: 'Mia Rodriguez',
+      role: isEn ? 'Evacuated Cleaning Staff' : 'Evacuó a las de Limpieza',
+      icon: 'mdi:broom',
+      level: isEn ? 'Basement & Service Areas' : 'Sector Servicios & Sanitarios de Subsuelo',
       tasks: isEn
-        ? 'Cuts off industrial gas supply valves, turns off kitchen equipment, and guides dining hall students into the corridor flow.'
-        : 'Corta inmediatamente las llaves de paso de gas envasado, desenergiza freidoras/hornos y guía a los comensales hacia el pasillo.',
+        ? 'Swept and verified all cleaning and service areas, ensuring all auxiliary cleaning personnel safely evacuated towards the central exit path.'
+        : 'Evacuó al personal de limpieza y maestranza en dependencias, baños y áreas de servicio en subsuelo, corroborando que ninguna trabajadora quedara en sectores auxiliares.',
     },
     {
-      role: isEn ? 'Technical Utilities & Sweeping Brigade' : 'Brigadista de Suministros y Barrido Final',
-      officer: isEn ? 'Secretariat & Technical Maintenance Staff' : 'Personal de Secretaría y Mantenimiento',
-      icon: 'mdi:tools',
+      officers: 'Ignacio Gonzales',
+      role: isEn
+        ? 'Basement Hallway Control & Direction/Secretariat Evacuation'
+        : 'Controló Pasillo de Subsuelo y Desalojo de Dirección y Secretaría',
+      icon: 'mdi:shield-check',
+      level: isEn ? 'Hallway Sweep & Direction Upstairs' : 'Control Eje Central & Dirección (Ubicada Arriba)',
       tasks: isEn
-        ? 'Disconnects general electrical supply at the main board, performs final sweep of restrooms, and carries emergency first-aid kit.'
-        : 'Baja la llave termomagnética general en el tablero, revisa sanitarios y traslada el botiquín de primeros auxilios al exterior.',
+        ? 'Monitored and verified that no one remained in the basement corridor in order to authorize and execute the evacuation of Direction and Secretariat (located upstairs).'
+        : 'Controló minuciosamente que no quede nadie en el pasillo del subsuelo para proceder a evacuar a los integrantes de Dirección y Secretaría (ubicados arriba).',
     },
   ]
 
@@ -226,7 +247,7 @@ function PlanEvacuacionContent() {
               {isEn ? 'Safety Regulations' : 'Normas Críticas'}
             </a>
             <a href="#brigada" className="hover:text-[#34d399] transition-colors">
-              {isEn ? 'Brigade & Roles' : 'Roles de Brigada'}
+              {isEn ? 'Brigade & Roles' : 'Roles de Evacuación'}
             </a>
           </nav>
 
@@ -263,18 +284,18 @@ function PlanEvacuacionContent() {
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-6">
               {isEn ? 'Evacuation Protocol:' : 'Protocolo de Evacuación:'}{' '}
               <span className="bg-gradient-to-r from-[#10b981] via-[#34d399] to-[#0ea5e9] bg-clip-text text-transparent">
-                {isEn ? 'Basement, PAICOR & Administration' : 'Sector Subsuelo, PAICOR y Administración'}
+                {isEn ? 'Basement, Laboratory & Administration' : 'Sector Subsuelo, Laboratorio y Administración'}
               </span>
             </h1>
 
             <p className="text-slate-300 text-base sm:text-xl leading-relaxed">
               {isEn
-                ? 'Safe, orderly, and staggered evacuation protocol designed to safeguard students, faculty, and administrative staff. Eliminates structural bottlenecks via directional traffic flow, prioritized phase clearance, and zero-stalling regulation at the exterior ramp.'
-                : 'Objetivo de desalojo seguro, ordenado y escalonado para preservar la integridad física de alumnos, docentes y personal institucional, mitigando cuellos de botella mediante control de flujos unidireccionales, orden de salida priorizado y despeje continuo por rampa hacia el exterior seguro.'}
+                ? 'Safe, orderly, and staggered evacuation protocol. The primary escape route is the central hallway toward the ramp, and then continuing along the ramp as it turns and keeps climbing toward the safe assembly point at the Physical Education Sports Field located outside the school. Discharges the basement classrooms (Communications and 5th C facing each other), the Laboratory (unoccupied because 7th grade students conducted the drill), and Direction and Secretariat (located upstairs).'
+                : 'Protocolo de desalojo seguro, ordenado y escalonado. La vía de escape primaria es el pasillo hacia la rampa y luego seguir hacia el punto de reunión que es el playón de educación física ubicado a las afueras del colegio, garantizando la desocupación fluida de las aulas de subsuelo (Comunicaciones y 5to C frente a frente), el Laboratorio (donde no había nadie porque los alumnos de 7mo año estábamos a cargo del simulacro) y el sector de Dirección y Secretaría (ubicada arriba).'}
             </p>
           </div>
 
-          {/* MATRIZ DE PARÁMETROS TÉCNICOS */}
+          {/* MATRIZ DE PARÁMETROS TÉCNICOS (SIN TIEMPO Y SIN AFORO) */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {technicalBadges.map((badge, idx) => (
               <motion.div
@@ -303,15 +324,15 @@ function PlanEvacuacionContent() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-3xl">
               <span className="text-[#10b981] text-xs font-bold font-mono tracking-[0.3em] uppercase block mb-2">
-                {isEn ? 'INTERACTIVE SCHEMATIC' : 'ESQUEMA TÉCNICO INTERACTIVO'}
+                {isEn ? 'INTERACTIVE SCHEMATIC' : 'ESQUEMA TÉCNICO VECTORIAL'}
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
                 {isEn ? 'Tactical Evacuation Floor Blueprint' : 'Representación Vectorial del Plano de Evacuación'}
               </h2>
               <p className="text-slate-400 text-sm sm:text-base mt-2">
                 {isEn
-                  ? 'Interactive layout recreating the 3 upper basement blocks, extended central corridor (PAICOR dining sector), standalone Administration/Secretariat block, and lower slanted exit ramp.'
-                  : 'Recreación digital fiel del plano de planta arquitectónico: los 3 bloques superiores de subsuelo, pasillo central extendido al sector PAICOR, bloque aislado de Administración y la rampa exterior de desocupación.'}
+                  ? 'Accurate layout: Communications and 5th C facing each other in the basement, Laboratory (unoccupied by 7th grade coordinators), Direction and Secretariat located upstairs, and the ramp that turns and continues ascending toward the exterior sports field.'
+                  : 'Recreación digital fiel del plano: Aula de Comunicaciones y Aula de 5to C en el subsuelo (frente a frente), Laboratorio (sin alumnos dentro por el simulacro de 7mo), Dirección y Secretaría arriba frente a la rampa, y la rampa que dobla y sigue subiendo hacia el playón exterior.'}
               </p>
             </div>
 
@@ -338,8 +359,8 @@ function PlanEvacuacionContent() {
             </h2>
             <p className="text-slate-400 text-sm sm:text-base mt-2">
               {isEn
-                ? 'Staggered schedule designed to prevent hallway gridlock and ensure complete structural evacuation in under 2 minutes and 30 seconds.'
-                : 'Cronograma escalonado meticulosamente planificado para evitar colapsos en el pasillo central y lograr el desalojo completo en menos de 150 segundos.'}
+                ? 'Synchronized sequence: Communications clears the basement first, 5th C, Laboratory and cleaning staff merge along the ramp, and Direction/Secretariat upstairs completes the final clearance.'
+                : 'Secuencia operativa coordinada: Comunicaciones despeja primero el subsuelo, 5to C, Laboratorio y limpieza se incorporan a la rampa, y Dirección y Secretaría (arriba) efectúa el cierre definitivo.'}
             </p>
           </div>
 
@@ -359,7 +380,6 @@ function PlanEvacuacionContent() {
                     : 'border-sky-500/30 hover:border-sky-500/70 shadow-lg shadow-sky-500/5'
                 }`}
               >
-                {/* Fondo sutil con número gigante */}
                 <div className="absolute top-2 right-4 text-7xl font-black text-white/5 pointer-events-none font-mono">
                   {step.step}
                 </div>
@@ -377,10 +397,6 @@ function PlanEvacuacionContent() {
                     >
                       {step.badge}
                     </span>
-                    <span className="text-xs font-mono font-bold text-slate-400 flex items-center gap-1">
-                      <Icon icon="mdi:clock-fast" className="text-sm" />
-                      {step.time}
-                    </span>
                   </div>
 
                   <h3 className="text-xl font-bold text-white mb-4 leading-snug">
@@ -392,7 +408,6 @@ function PlanEvacuacionContent() {
                   </p>
                 </div>
 
-                {/* Lista de Acciones Críticas */}
                 <div className="pt-5 border-t border-slate-800">
                   <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block mb-3">
                     {isEn ? 'Mandatory Procedures:' : 'Protocolo Obligatorio:'}
@@ -433,8 +448,8 @@ function PlanEvacuacionContent() {
             </h2>
             <p className="text-slate-400 text-sm sm:text-base mt-2">
               {isEn
-                ? 'High-priority physical safety mandates focusing on ramp movement discipline and bottleneck prevention.'
-                : 'Directivas estrictas de comportamiento en la infraestructura para impedir accidentes por aplastamiento o tropiezos durante la evacuación.'}
+                ? 'High-priority physical safety mandates: keeping the right side on the climbing ramp (which bends and continues upward) and zero tolerance for stopping at the Secretariat bottleneck.'
+                : 'Directivas estrictas: circular siempre por la derecha en la rampa que dobla y sigue subiendo, y prohibición total de detenciones frente a Secretaría.'}
             </p>
           </div>
 
@@ -502,52 +517,23 @@ function PlanEvacuacionContent() {
               </motion.div>
             ))}
           </div>
-
-          {/* BANNER COMPLEMENTARIO DE SEGURIDAD EN SIMULACROS */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#0ea5e9]/10 border border-[#0ea5e9]/30 text-[#0ea5e9] flex items-center justify-center flex-shrink-0">
-                <Icon icon="mdi:shield-alert" className="text-3xl" />
-              </div>
-              <div>
-                <h4 className="text-lg font-bold text-white mb-1">
-                  {isEn ? 'Scheduled Drills & Periodic Training' : 'Simulacros Programados & Entrenamiento Continuo'}
-                </h4>
-                <p className="text-slate-400 text-xs sm:text-sm">
-                  {isEn
-                    ? 'Law 19.587 (Hygiene & Safety) mandates at least two unannounced evacuation drills per school semester to internalize automatic reaction times.'
-                    : 'La Ley 19.587 de Higiene y Seguridad exige al menos dos simulacros de evacuación por ciclo lectivo para afianzar los reflejos y el reconocimiento inmediato de las rutas de escape.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex-shrink-0">
-              <a
-                href="#mapa"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider transition-colors border border-slate-700"
-              >
-                <Icon icon="mdi:map-marker-path" className="text-base text-emerald-400" />
-                <span>{isEn ? 'Review Blueprint' : 'Revisar Mapa'}</span>
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* SECCIÓN 4: ROLES Y ESTRUCTURA DE BRIGADAS */}
+      {/* SECCIÓN 4: ROLES EXACTOS DE LA BRIGADA DE EVACUACIÓN */}
       <section id="brigada" className="py-20 px-6 border-b border-white/5 bg-[#020617]">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-[#10b981] text-xs font-bold font-mono tracking-[0.3em] uppercase block mb-2">
-              {isEn ? 'ORGANIZATIONAL BRIGADE' : 'CADENA DE MANDO & RESPONSABILIDADES'}
+              {isEn ? 'DESIGNATED EVACUATION ROLES' : 'ROLES DESIGNADOS DE EVACUACIÓN'}
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              {isEn ? 'Institutional Evacuation Brigade Roles' : 'Estructura y Roles de la Brigada de Emergencia'}
+              {isEn ? 'Evacuation Team Members & Specific Duties' : 'Integrantes y Roles de la Brigada de Evacuación'}
             </h2>
             <p className="text-slate-400 text-sm sm:text-base mt-2">
               {isEn
-                ? 'Designated functions and chain of command ensuring synchronized coordination from alert activation to assembly verification.'
-                : 'Asignación rigurosa de funciones operativas para garantizar un mando coordinado desde el primer segundo de aviso de emergencia.'}
+                ? 'Assigned operational responsibilities executed during the protocol.'
+                : 'Funciones operativas desempeñadas por cada integrante durante el procedimiento de evacuación.'}
             </p>
           </div>
 
@@ -562,17 +548,55 @@ function PlanEvacuacionContent() {
                     <Icon icon={brigade.icon} className="text-2xl" />
                   </div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0ea5e9] block mb-1">
-                    {brigade.officer}
+                    {brigade.level}
                   </span>
-                  <h3 className="text-base font-bold text-white mb-2 leading-snug">
-                    {brigade.role}
+                  <h3 className="text-lg font-black text-white mb-1 leading-snug">
+                    {brigade.officers}
                   </h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <div className="text-xs font-bold text-emerald-400 font-mono mb-3">
+                    {brigade.role}
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
                     {brigade.tasks}
                   </p>
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* TARJETA DESTACADA DE CONCLUSIÓN Y TRASLADO AL PUNTO DE REUNIÓN */}
+          <div className="p-7 sm:p-9 rounded-3xl bg-gradient-to-r from-emerald-950/60 via-[#0a1b2a] to-slate-900 border border-emerald-500/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-5">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center flex-shrink-0 shadow-lg shadow-emerald-500/10">
+                <Icon icon="mdi:flag-checkered" className="text-4xl" />
+              </div>
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-mono font-black uppercase">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  {isEn ? 'FINAL VERIFICATION & ASSEMBLY' : 'VERIFICACIÓN FINAL Y REPLIEGUE'}
+                </div>
+                <h4 className="text-xl sm:text-2xl font-black text-white">
+                  {isEn
+                    ? 'Arrival at the Assembly Point: Physical Education Sports Field'
+                    : 'Traslado Unificado al Punto de Reunión'}
+                </h4>
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+                  {isEn
+                    ? '"Once all of that was completed and verified that no one remained in the building, we proceeded directly to the Assembly Point at the Physical Education Sports Field, located outside the school."'
+                    : '"Una vez hecho todo eso y corroborado que no quede nadie, fuimos hasta el Punto de Reunión que es el Playón de Educación Física, ubicado a las afueras del colegio."'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex-shrink-0">
+              <a
+                href="#mapa"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/20"
+              >
+                <Icon icon="mdi:map-marker-radius" className="text-lg" />
+                <span>{isEn ? 'View Route on Map' : 'Ver Ruta en el Plano'}</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

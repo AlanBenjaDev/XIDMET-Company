@@ -10,10 +10,10 @@ interface RoomInfo {
   name: string
   step: '1' | '2' | '3' | 'support'
   stepNumber?: number
-  capacity: string
-  timeEst: string
+  level: string
   responsible: string
   route: string
+  destination: string
   criticalNotice?: string
   description: string
   type: string
@@ -22,92 +22,79 @@ interface RoomInfo {
 const ROOM_DATA: Record<string, RoomInfo> = {
   aula11: {
     id: 'aula11',
-    name: 'Aula de Comunicaciones (11)',
+    name: 'Aula de Comunicaciones (Subsuelo)',
     step: '1',
     stepNumber: 1,
-    capacity: '25 a 30 alumnos + 1 docente',
-    timeEst: '45 a 60 segundos',
-    responsible: 'Docente a cargo de Comunicaciones',
-    route: 'Salida directa por puerta lateral al Pasillo Central, avance continuo hacia el sur rumbo a la rampa exterior.',
-    criticalNotice: 'Despeje inicial prioritario: es el sector más profundo del subsuelo. No aguardar a otros cursos.',
-    description: 'Espacio académico del subsuelo. Inicia la secuencia de evacuación para evitar que el pasillo colapse antes de la salida de cursos contiguos.',
-    type: 'Sector Académico Subsuelo'
+    level: 'Nivel Subsuelo (Frente a 5to C)',
+    responsible: 'Joaquin Ferreyra y Maximo Ceballos',
+    route: 'Salida al Pasillo Central del subsuelo, avance continuo hacia la rampa.',
+    destination: 'Playón de Educación Física (Afueras del colegio)',
+    criticalNotice: 'Despeje inicial prioritario del subsuelo. Joaquin Ferreyra y Maximo Ceballos guiaron la salida en orden.',
+    description: 'Espacio académico ubicado en el subsuelo, situado exactamente al frente del Aula de 5to C. Inicia el protocolo de evacuación coordinada.',
+    type: 'Sector Académico • Subsuelo'
   },
-  aula12: {
-    id: 'aula12',
-    name: 'Aula de 5° B (12)',
+  aula5toC: {
+    id: 'aula5toC',
+    name: 'Aula de 5to C (Subsuelo)',
     step: '2',
     stepNumber: 2,
-    capacity: '28 a 32 alumnos + 1 docente',
-    timeEst: '50 a 70 segundos',
-    responsible: 'Docente a cargo de 5° B',
-    route: 'Incorporación inmediata al Pasillo Central tras el paso del Aula 11. Descenso coordinado por eje central hacia la rampa.',
-    criticalNotice: 'Aguardar el paso del contingente del Aula 11 e integrarse manteniendo fila india por el margen derecho.',
-    description: 'Aula ubicada en el ala derecha superior del subsuelo. Forma parte de la Fase 2 escalonada de evacuación.',
-    type: 'Sector Académico Subsuelo'
+    level: 'Nivel Subsuelo (Frente a Comunicaciones)',
+    responsible: 'Federico Sanchez y Alan Andrada',
+    route: 'Incorporación al Pasillo Central tras el paso de Comunicaciones, avance por eje central hacia la rampa.',
+    destination: 'Playón de Educación Física (Afueras del colegio)',
+    criticalNotice: 'Federico Sanchez y Alan Andrada evacuaron a los alumnos de 5to, coordinando la columna por la derecha.',
+    description: 'Aula ubicada en el subsuelo, ubicada una al frente de la otra con el Aula de Comunicaciones a lo largo del pasillo central.',
+    type: 'Sector Académico • Subsuelo'
   },
-  subsueloExtra: {
-    id: 'subsueloExtra',
-    name: 'Aula Subsuelo / Taller',
+  laboratorio: {
+    id: 'laboratorio',
+    name: 'Laboratorio (Subsuelo)',
     step: '2',
     stepNumber: 2,
-    capacity: '20 alumnos + 1 instructor',
-    timeEst: '50 a 65 segundos',
-    responsible: 'Instructor técnico de turno',
-    route: 'Desalojo por puerta oeste hacia el Pasillo Central, confluyendo en forma ordenada con 5° B hacia la rampa.',
-    criticalNotice: 'Cortar inmediatamente la llave seccional de energía de máquinas antes de salir.',
-    description: 'Espacio técnico de subsuelo adyacente a 5° B con equipos de laboratorio.',
-    type: 'Taller & Prácticas Técnicas'
-  },
-  paicor: {
-    id: 'paicor',
-    name: 'Sector PAICOR (Cocina y Comedor)',
-    step: '2',
-    stepNumber: 2,
-    capacity: '40 a 60 alumnos + personal de cocina',
-    timeEst: '60 a 90 segundos',
-    responsible: 'Personal de cocina y celadores PAICOR',
-    route: 'Evacuación por doble puerta de acceso hacia el Pasillo Central, continuando directamente hacia el desemboque de la rampa.',
-    criticalNotice: 'El personal de cocina debe accionar la parada de emergencia de gas antes de abandonar las instalaciones.',
-    description: 'Comedor escolar y cocina donde comen los alumnos. Posee alto tránsito en horarios de almuerzo y merienda.',
-    type: 'Sector de Alimentación & Concurrencia'
+    level: 'Nivel Subsuelo (Debajo de 5to C)',
+    responsible: 'Alumnos de 7mo Año (A cargo del simulacro) & Mia Rodriguez',
+    route: 'Salida hacia el Pasillo Central y avance fluido hacia el pie de la rampa.',
+    destination: 'Playón de Educación Física (Afueras del colegio)',
+    criticalNotice: 'En el laboratorio no había nadie porque los alumnos de 7mo año éramos quienes estábamos realizando el simulacro de evacuación. Mia Rodriguez evacuó a las de Limpieza.',
+    description: 'Sector de laboratorio en subsuelo. No contaba con ocupantes porque los alumnos de 7mo año estábamos a cargo de la coordinación del simulacro. Mia Rodriguez evacuó al personal de limpieza de sanitarios y dependencias.',
+    type: 'Laboratorio & Limpieza • Subsuelo'
   },
   direccion: {
     id: 'direccion',
-    name: 'Dirección y Secretaría',
+    name: 'Dirección y Secretaría (Planta Alta)',
     step: '3',
     stepNumber: 3,
-    capacity: '6 a 10 personas (Directivos, Secretarios y visitantes)',
-    timeEst: '90 a 120 segundos (cierre final)',
-    responsible: 'Director / Vicedirector / Secretario',
-    route: 'Salida directa desde el módulo administrativo hacia el patio exterior por la rampa una vez verificadas las aulas.',
-    criticalNotice: 'Verificación final de despeje total de subsuelo, retiro de registro de asistencia y corte de suministros generales.',
-    description: 'Bloque administrativo independiente ubicado estratégicamente frente a la desembocadura de la rampa exterior.',
-    type: 'Administración & Control de Emergencias'
+    level: 'Ubicada Arriba (Nivel Superior / Planta Alta)',
+    responsible: 'Ignacio Gonzales (Control de pasillo) y Personal Directivo',
+    route: 'Salida directa al exterior tras la confirmación de subsuelo despejado.',
+    destination: 'Playón de Educación Física (Afueras del colegio)',
+    criticalNotice: 'Ignacio Gonzales controló minuciosamente que no quede nadie en el pasillo del subsuelo para proceder a evacuar a los de Dirección y Secretaría.',
+    description: 'Bloque administrativo ubicado arriba (en el nivel superior frente al desemboque de la rampa). Su evacuación se ejecutó una vez que Ignacio Gonzales corroboró el despeje total del subsuelo.',
+    type: 'Administración • Planta Alta (Arriba)'
   },
   rampa: {
     id: 'rampa',
-    name: 'Rampa Curva de Evacuación Exterior',
+    name: 'Rampa de Evacuación (Dobla y Sigue Subiendo)',
     step: 'support',
-    capacity: 'Flujo de evacuación unidireccional de alto caudal',
-    timeEst: 'Tránsito fluido continuo',
-    responsible: 'Líderes de Brigada / Docentes Guía',
-    route: 'Ascenso directo hacia el Patio Exterior de Seguridad.',
-    criticalNotice: 'OBLIGATORIO: Mantener la derecha para dejar libre la mano izquierda a brigadistas y rescatistas.',
-    description: 'Vía principal de desocupación y desnivel que comunica el nivel de subsuelo y planta baja con el exterior seguro.',
-    type: 'Vía Primaria de Escape'
+    level: 'Vía de Ascenso: Subsuelo a Planta Alta y Exterior',
+    responsible: 'Brigada de Evacuación Estudiantil e Institucional',
+    route: 'Pasillo hacia la rampa, asciende desde el subsuelo, dobla y continúa subiendo hacia las afueras.',
+    destination: 'Playón de Educación Física (Afueras del colegio)',
+    criticalNotice: 'La rampa no termina al costado: dobla y sigue subiendo hacia el exterior. Mantener siempre la derecha.',
+    description: 'Eje estructural de desocupación. Conecta el subsuelo con la planta alta frente a Secretaría, dobla en switchback y continúa su ascenso hacia el Playón de Educación Física.',
+    type: 'Eje Primario de Desalojo'
   },
   cuelloBotella: {
     id: 'cuelloBotella',
     name: 'Desemboque Frente a Secretaría (Zona Crítica)',
     step: 'support',
-    capacity: 'Zona de paso libre y tránsito continuo',
-    timeEst: '0 segundos de detención permitidos',
-    responsible: 'Coordinador de pasillo',
-    route: 'Paso obligatorio directo hacia la rampa.',
-    criticalNotice: 'ZONA DE NO DETENCIÓN: Prohibido detenerse o congregarse en este punto. Continuar la marcha hacia el exterior.',
-    description: 'Intersección crítica donde el pasillo central desemboca frente a secretaría y conecta con la rampa de subida.',
-    type: 'Punto Neurálgico de Seguridad'
+    level: 'Intersección frente a Dirección / Inicio de Rampa',
+    responsible: 'Ignacio Gonzales / Brigada',
+    route: 'Tránsito fluido y continuo sin detenciones.',
+    destination: 'Playón de Educación Física (Afueras del colegio)',
+    criticalNotice: 'ZONA DE NO DETENCIÓN: Terminantemente prohibido frenarse o congregarse en este desemboque.',
+    description: 'Giro neurálgico donde el pasillo de subsuelo se encuentra frente a Secretaría y conecta con la rampa de subida.',
+    type: 'Punto Crítico Neurálgico'
   }
 }
 
@@ -131,14 +118,14 @@ export default function EvacuationMap() {
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400">
-              Esquema Técnico Vectorial CAD • Escala 1:100
+              Esquema Vectorial CAD • Subsuelo & Nivel Superior
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">
             Plano Táctico de Evacuación Escalonada
           </h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Interacción en tiempo real: seleccioná cada fase para visualizar el recorrido y las normas críticas.
+            Aulas de Comunicaciones y 5to C en subsuelo (frente a frente) • Laboratorio • Dirección y Secretaría arriba • Rampa que dobla y sigue subiendo.
           </p>
         </div>
 
@@ -168,12 +155,12 @@ export default function EvacuationMap() {
             <span className="w-4 h-4 rounded-full bg-slate-950/20 text-[10px] flex items-center justify-center font-black">
               1
             </span>
-            Paso 1: Aula 11
+            Paso 1: Aula Comunicaciones
           </button>
           <button
             onClick={() => {
               setActiveStep('2')
-              setSelectedRoom(ROOM_DATA.aula12)
+              setSelectedRoom(ROOM_DATA.aula5toC)
             }}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeStep === '2'
@@ -184,7 +171,7 @@ export default function EvacuationMap() {
             <span className="w-4 h-4 rounded-full bg-slate-950/20 text-[10px] flex items-center justify-center font-black">
               2
             </span>
-            Paso 2: 5° B y PAICOR
+            Paso 2: 5to C y Laboratorio
           </button>
           <button
             onClick={() => {
@@ -200,7 +187,7 @@ export default function EvacuationMap() {
             <span className="w-4 h-4 rounded-full bg-slate-950/20 text-[10px] flex items-center justify-center font-black">
               3
             </span>
-            Paso 3: Administración
+            Paso 3: Dirección y Secretaría (Arriba)
           </button>
         </div>
       </div>
@@ -238,7 +225,7 @@ export default function EvacuationMap() {
         </div>
 
         <div className="text-[11px] font-mono text-slate-500 hidden sm:block">
-          Click en cada sector para desplegar especificaciones operativas
+          Punto de reunión final: Playón de Educación Física (afueras del colegio)
         </div>
       </div>
 
@@ -257,20 +244,20 @@ export default function EvacuationMap() {
           />
 
           <svg
-            viewBox="0 0 920 720"
-            className="w-full h-auto max-h-[640px] drop-shadow-2xl select-none z-10"
+            viewBox="0 0 940 730"
+            className="w-full h-auto max-h-[660px] drop-shadow-2xl select-none z-10"
             style={{ filter: 'drop-shadow(0 0 16px rgba(14, 165, 233, 0.08))' }}
           >
             <defs>
-              {/* Patrón rayado de advertencia para zona de no detención */}
               <pattern id="bottleneckHatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
                 <line x1="0" y1="0" x2="0" y2="12" stroke="#ef4444" strokeWidth="4" opacity="0.3" />
               </pattern>
-              {/* Patrón de rampa */}
               <pattern id="rampStripes" width="16" height="16" patternTransform="rotate(15 0 0)" patternUnits="userSpaceOnUse">
                 <line x1="0" y1="0" x2="0" y2="16" stroke="#10b981" strokeWidth="1" opacity="0.25" />
               </pattern>
-              {/* Marcador de flecha verde para flujo de evacuación */}
+              <pattern id="rampTurnStripes" width="16" height="16" patternTransform="rotate(75 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="16" stroke="#10b981" strokeWidth="1" opacity="0.25" />
+              </pattern>
               <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 9 5 L 0 9 z" fill="#10b981" />
               </marker>
@@ -286,8 +273,8 @@ export default function EvacuationMap() {
             <rect
               x="20"
               y="20"
-              width="880"
-              height="680"
+              width="900"
+              height="690"
               fill="none"
               stroke="#0369a1"
               strokeWidth="1.5"
@@ -295,8 +282,17 @@ export default function EvacuationMap() {
               opacity="0.4"
             />
 
+            {/* ETIQUETA INDICADORA DE NIVEL: SUBSUELO */}
+            <g transform="translate(40, 32)">
+              <rect x="0" y="0" width="220" height="22" rx="4" fill="rgba(14, 165, 233, 0.15)" stroke="#0ea5e9" strokeWidth="1" />
+              <text x="110" y="15" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="900" fontFamily="monospace">
+                ▼ SECTOR NIVEL SUBSUELO ▼
+              </text>
+            </g>
+
             {/* ======================================================== */}
-            {/* BLOQUE SUPERIOR IZQUIERDA: AULA 11 (COMUNICACIONES) - PASO 1 */}
+            {/* BLOQUE SUPERIOR IZQUIERDA: AULA DE COMUNICACIONES (SUBSUELO) */}
+            {/* FRENTE A AULA 5TO C */}
             {/* ======================================================== */}
             <g
               onClick={() => setSelectedRoom(ROOM_DATA.aula11)}
@@ -304,9 +300,9 @@ export default function EvacuationMap() {
             >
               <rect
                 x="80"
-                y="50"
+                y="55"
                 width="250"
-                height="130"
+                height="125"
                 rx="4"
                 fill={selectedRoom.id === 'aula11' ? 'rgba(16, 185, 129, 0.16)' : 'rgba(15, 23, 42, 0.75)'}
                 stroke={isHighlighted('1') ? (selectedRoom.id === 'aula11' ? '#34d399' : '#10b981') : '#334155'}
@@ -314,43 +310,47 @@ export default function EvacuationMap() {
                 className="transition-colors duration-300"
               />
               {/* Puerta al pasillo central */}
-              <line x1="330" y1="140" x2="330" y2="175" stroke="#050914" strokeWidth="6" />
-              <path d="M 330 140 A 35 35 0 0 1 365 175" fill="none" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
+              <line x1="330" y1="135" x2="330" y2="170" stroke="#050914" strokeWidth="6" />
+              <path d="M 330 135 A 35 35 0 0 1 365 170" fill="none" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
 
               {/* Insignia de Paso 1 */}
-              <circle cx="115" cy="85" r="16" fill="#10b981" />
-              <text x="115" y="90" textAnchor="middle" fill="#020617" fontSize="13" fontWeight="900" fontFamily="monospace">
+              <circle cx="112" cy="88" r="16" fill="#10b981" />
+              <text x="112" y="93" textAnchor="middle" fill="#020617" fontSize="13" fontWeight="900" fontFamily="monospace">
                 1
               </text>
 
-              {/* Texto de Aula 11 */}
-              <text x="145" y="80" fill="#f8fafc" fontSize="15" fontWeight="bold">
-                AULA DE COMUNICACIONES
+              {/* Texto de Aula de Comunicaciones */}
+              <text x="140" y="82" fill="#f8fafc" fontSize="14" fontWeight="bold">
+                AULA COMUNICACIONES
               </text>
-              <text x="145" y="98" fill="#34d399" fontSize="12" fontWeight="bold" fontFamily="monospace">
-                SECTOR 11 • PASO 1 (DESPEJE INICIAL)
+              <text x="140" y="99" fill="#34d399" fontSize="10.5" fontWeight="bold" fontFamily="monospace">
+                SUBSUELO • FRENTE A 5TO C
               </text>
-              <text x="115" y="145" fill="#94a3b8" fontSize="11">
-                Capacidad: ~30 personas • Salida hacia pasillo central
+              <text x="112" y="140" fill="#94a3b8" fontSize="10.5">
+                Evacuada por: Joaquin Ferreyra y Maximo Ceballos
+              </text>
+              <text x="112" y="158" fill="#38bdf8" fontSize="10" fontStyle="italic">
+                Salida inicial directa por el Pasillo Central
               </text>
             </g>
 
             {/* ======================================================== */}
-            {/* BLOQUE SUPERIOR DERECHA 1: AULA 12 (5° B) - PASO 2 */}
+            {/* BLOQUE SUPERIOR DERECHA: AULA 5TO C (SUBSUELO) */}
+            {/* FRENTE AL AULA DE COMUNICACIONES */}
             {/* ======================================================== */}
             <g
-              onClick={() => setSelectedRoom(ROOM_DATA.aula12)}
+              onClick={() => setSelectedRoom(ROOM_DATA.aula5toC)}
               className="cursor-pointer transition-all duration-300"
             >
               <rect
                 x="390"
-                y="50"
-                width="260"
-                height="130"
+                y="55"
+                width="265"
+                height="125"
                 rx="4"
-                fill={selectedRoom.id === 'aula12' ? 'rgba(245, 158, 11, 0.16)' : 'rgba(15, 23, 42, 0.75)'}
-                stroke={isHighlighted('2') ? (selectedRoom.id === 'aula12' ? '#fbbf24' : '#f59e0b') : '#334155'}
-                strokeWidth={selectedRoom.id === 'aula12' ? '3' : '2'}
+                fill={selectedRoom.id === 'aula5toC' ? 'rgba(245, 158, 11, 0.16)' : 'rgba(15, 23, 42, 0.75)'}
+                stroke={isHighlighted('2') ? (selectedRoom.id === 'aula5toC' ? '#fbbf24' : '#f59e0b') : '#334155'}
+                strokeWidth={selectedRoom.id === 'aula5toC' ? '3' : '2'}
                 className="transition-colors duration-300"
               />
               {/* Puerta hacia pasillo central */}
@@ -358,140 +358,112 @@ export default function EvacuationMap() {
               <path d="M 390 135 A 35 35 0 0 0 355 170" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="3 3" />
 
               {/* Insignia de Paso 2 */}
-              <circle cx="425" cy="85" r="16" fill="#f59e0b" />
-              <text x="425" y="90" textAnchor="middle" fill="#020617" fontSize="13" fontWeight="900" fontFamily="monospace">
+              <circle cx="422" cy="88" r="16" fill="#f59e0b" />
+              <text x="422" y="93" textAnchor="middle" fill="#020617" fontSize="13" fontWeight="900" fontFamily="monospace">
                 2
               </text>
 
-              {/* Texto Aula 12 */}
-              <text x="455" y="80" fill="#f8fafc" fontSize="15" fontWeight="bold">
-                AULA 5° B
+              {/* Texto Aula 5to C */}
+              <text x="450" y="82" fill="#f8fafc" fontSize="14" fontWeight="bold">
+                AULA 5TO C
               </text>
-              <text x="455" y="98" fill="#fbbf24" fontSize="12" fontWeight="bold" fontFamily="monospace">
-                SECTOR 12 • PASO 2 (DESCENSO CENTRAL)
+              <text x="450" y="99" fill="#fbbf24" fontSize="10.5" fontWeight="bold" fontFamily="monospace">
+                SUBSUELO • FRENTE A COMUNICACIONES
               </text>
-              <text x="425" y="145" fill="#94a3b8" fontSize="11">
-                Capacidad: ~32 alumnos • Descenso escalonado
+              <text x="422" y="140" fill="#94a3b8" fontSize="10.5">
+                Evacuada por: Federico Sanchez y Alan Andrada
+              </text>
+              <text x="422" y="158" fill="#fcd34d" fontSize="10" fontStyle="italic">
+                Salida coordinada tras el paso de Comunicaciones
               </text>
             </g>
 
             {/* ======================================================== */}
-            {/* BLOQUE SUPERIOR DERECHA 2: AULA SUBSUELO / TALLER */}
+            {/* BLOQUE DERECHA INFERIOR: LABORATORIO (SUBSUELO) */}
+            {/* SIN OCUPANTES PORQUE LOS DE 7MO HACÍAN EL SIMULACRO */}
             {/* ======================================================== */}
             <g
-              onClick={() => setSelectedRoom(ROOM_DATA.subsueloExtra)}
+              onClick={() => setSelectedRoom(ROOM_DATA.laboratorio)}
               className="cursor-pointer transition-all duration-300"
             >
               <rect
                 x="390"
-                y="200"
-                width="260"
-                height="115"
+                y="215"
+                width="265"
+                height="150"
                 rx="4"
-                fill={selectedRoom.id === 'subsueloExtra' ? 'rgba(245, 158, 11, 0.16)' : 'rgba(15, 23, 42, 0.75)'}
-                stroke={isHighlighted('2') ? '#eab308' : '#334155'}
-                strokeWidth={selectedRoom.id === 'subsueloExtra' ? '3' : '2'}
+                fill={selectedRoom.id === 'laboratorio' ? 'rgba(245, 158, 11, 0.2)' : 'rgba(15, 23, 42, 0.85)'}
+                stroke={isHighlighted('2') ? (selectedRoom.id === 'laboratorio' ? '#fbbf24' : '#f59e0b') : '#334155'}
+                strokeWidth={selectedRoom.id === 'laboratorio' ? '3' : '2'}
                 className="transition-colors duration-300"
               />
-              {/* Puerta hacia pasillo central */}
-              <line x1="390" y1="270" x2="390" y2="305" stroke="#050914" strokeWidth="6" />
+              {/* Puerta hacia el pasillo central */}
+              <line x1="390" y1="285" x2="390" y2="330" stroke="#050914" strokeWidth="6" />
+              <path d="M 390 285 A 30 30 0 0 0 360 315" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="3 3" />
 
-              <text x="420" y="240" fill="#f8fafc" fontSize="14" fontWeight="bold">
-                AULA SUBSUELO / TALLER
-              </text>
-              <text x="420" y="258" fill="#eab308" fontSize="11" fontWeight="bold" fontFamily="monospace">
-                SECTOR TÉCNICO • CORTE DE MÁQUINAS
-              </text>
-              <text x="420" y="290" fill="#94a3b8" fontSize="11">
-                Capacidad: ~20 alumnos • Confluencia a pasillo
-              </text>
-            </g>
-
-            {/* ======================================================== */}
-            {/* EXTENSIÓN DEL PASILLO / SECTOR PAICOR (COCINA & COMEDOR) */}
-            {/* ======================================================== */}
-            <g
-              onClick={() => setSelectedRoom(ROOM_DATA.paicor)}
-              className="cursor-pointer transition-all duration-300"
-            >
-              <rect
-                x="390"
-                y="335"
-                width="260"
-                height="145"
-                rx="4"
-                fill={selectedRoom.id === 'paicor' ? 'rgba(245, 158, 11, 0.2)' : 'rgba(15, 23, 42, 0.85)'}
-                stroke={isHighlighted('2') ? (selectedRoom.id === 'paicor' ? '#fbbf24' : '#f59e0b') : '#334155'}
-                strokeWidth={selectedRoom.id === 'paicor' ? '3' : '2'}
-                className="transition-colors duration-300"
-              />
-              {/* Doble puerta hacia el pasillo central */}
-              <line x1="390" y1="410" x2="390" y2="465" stroke="#050914" strokeWidth="6" />
-              <path d="M 390 410 A 30 30 0 0 0 360 440" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="3 3" />
-
-              {/* Insignia y detalles de PAICOR */}
-              <circle cx="425" cy="370" r="14" fill="#f59e0b" />
-              <text x="425" y="375" textAnchor="middle" fill="#020617" fontSize="12" fontWeight="900" fontFamily="monospace">
+              <circle cx="422" cy="250" r="14" fill="#f59e0b" />
+              <text x="422" y="255" textAnchor="middle" fill="#020617" fontSize="12" fontWeight="900" fontFamily="monospace">
                 2
               </text>
 
-              <text x="450" y="367" fill="#f8fafc" fontSize="15" fontWeight="bold">
-                SECTOR PAICOR
+              <text x="445" y="248" fill="#f8fafc" fontSize="14" fontWeight="bold">
+                LABORATORIO
               </text>
-              <text x="450" y="384" fill="#fbbf24" fontSize="11" fontWeight="bold" fontFamily="monospace">
-                COCINA Y COMEDOR DE ALUMNOS
+              <text x="445" y="265" fill="#fbbf24" fontSize="10" fontWeight="bold" fontFamily="monospace">
+                SUBSUELO • SIN ALUMNOS DENTRO
               </text>
-              <text x="420" y="420" fill="#94a3b8" fontSize="11">
-                Capacidad: ~60 alumnos • Corte de gas de emergencia
+              <text x="415" y="298" fill="#fcd34d" fontSize="10.5" fontWeight="semibold">
+                No había nadie: los de 7mo hacían el simulacro
               </text>
-              <text x="420" y="445" fill="#cbd5e1" fontSize="10.5" fontStyle="italic">
-                Alargue central: acceso inmediato a desembocadura
+              <text x="415" y="318" fill="#94a3b8" fontSize="10">
+                Alumnos de 7mo coordinando la evacuación
+              </text>
+              <text x="415" y="338" fill="#38bdf8" fontSize="10" fontStyle="italic">
+                Mia Rodriguez evacuó a las de Limpieza
               </text>
             </g>
 
             {/* ======================================================== */}
-            {/* PASILLO CENTRAL (EJE PRINCIPAL DE CIRCULACIÓN) */}
+            {/* PASILLO CENTRAL (SUBSUELO) - CONTROLADO POR IGNACIO GONZALES */}
             {/* ======================================================== */}
-            {/* Paredes del pasillo */}
-            <line x1="330" y1="50" x2="330" y2="520" stroke="#0284c7" strokeWidth="2.5" />
-            <line x1="390" y1="50" x2="390" y2="480" stroke="#0284c7" strokeWidth="2.5" />
+            <line x1="330" y1="55" x2="330" y2="520" stroke="#0284c7" strokeWidth="2.5" />
+            <line x1="390" y1="55" x2="390" y2="380" stroke="#0284c7" strokeWidth="2.5" />
 
-            {/* Fondo del pasillo */}
             <rect
               x="332"
-              y="50"
+              y="55"
               width="56"
-              height="450"
+              height="440"
               fill="rgba(14, 165, 233, 0.05)"
               className="pointer-events-none"
             />
-            {/* Etiqueta vertical del pasillo */}
             <text
               x="361"
-              y="270"
+              y="265"
               textAnchor="middle"
-              transform="rotate(90 361 270)"
+              transform="rotate(90 361 265)"
               fill="#38bdf8"
-              fontSize="12"
+              fontSize="11"
               fontWeight="bold"
-              letterSpacing="3"
+              letterSpacing="2.5"
               fontFamily="monospace"
-              opacity="0.8"
+              opacity="0.85"
             >
-              PASILLO CENTRAL DE SUBSUELO (EJE EVACUACIÓN)
+              PASILLO CENTRAL SUBSUELO (CONTROL: IGNACIO GONZALES)
             </text>
 
             {/* ======================================================== */}
-            {/* BLOQUE INFERIOR IZQUIERDA: DIRECCIÓN Y SECRETARÍA - PASO 3 */}
+            {/* BLOQUE INFERIOR IZQUIERDA: DIRECCIÓN Y SECRETARÍA */}
+            {/* UBICADA ARRIBA (PLANTA ALTA / NIVEL SUPERIOR) */}
             {/* ======================================================== */}
             <g
               onClick={() => setSelectedRoom(ROOM_DATA.direccion)}
               className="cursor-pointer transition-all duration-300"
             >
               <rect
-                x="120"
-                y="480"
-                width="160"
+                x="110"
+                y="485"
+                width="175"
                 height="150"
                 rx="4"
                 fill={selectedRoom.id === 'direccion' ? 'rgba(56, 189, 248, 0.2)' : 'rgba(15, 23, 42, 0.85)'}
@@ -499,49 +471,47 @@ export default function EvacuationMap() {
                 strokeWidth={selectedRoom.id === 'direccion' ? '3' : '2'}
                 className="transition-colors duration-300"
               />
-              {/* Puerta frente a la desembocadura y la rampa */}
-              <line x1="280" y1="535" x2="280" y2="575" stroke="#050914" strokeWidth="6" />
-              <path d="M 280 535 A 40 40 0 0 1 320 575" fill="none" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3 3" />
+              <line x1="285" y1="535" x2="285" y2="575" stroke="#050914" strokeWidth="6" />
+              <path d="M 285 535 A 40 40 0 0 1 325 575" fill="none" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3 3" />
 
               {/* Insignia de Paso 3 */}
-              <circle cx="150" cy="510" r="16" fill="#38bdf8" />
-              <text x="150" y="515" textAnchor="middle" fill="#020617" fontSize="13" fontWeight="900" fontFamily="monospace">
+              <circle cx="140" cy="515" r="16" fill="#38bdf8" />
+              <text x="140" y="520" textAnchor="middle" fill="#020617" fontSize="13" fontWeight="900" fontFamily="monospace">
                 3
               </text>
 
-              <text x="175" y="508" fill="#f8fafc" fontSize="14" fontWeight="bold">
+              <text x="165" y="513" fill="#f8fafc" fontSize="13.5" fontWeight="bold">
                 DIRECCIÓN Y
               </text>
-              <text x="175" y="524" fill="#f8fafc" fontSize="14" fontWeight="bold">
+              <text x="165" y="529" fill="#f8fafc" fontSize="13.5" fontWeight="bold">
                 SECRETARÍA
               </text>
-              <text x="135" y="555" fill="#7dd3fc" fontSize="11" fontWeight="bold" fontFamily="monospace">
-                PASO 3 • VERIFICACIÓN
+              <text x="125" y="558" fill="#38bdf8" fontSize="10.5" fontWeight="900" fontFamily="monospace">
+                UBICADA ARRIBA (PLANTA ALTA)
               </text>
-              <text x="135" y="575" fill="#94a3b8" fontSize="10.5">
-                Cierre final de puertas
+              <text x="125" y="580" fill="#e2e8f0" fontSize="10" fontWeight="semibold">
+                Ignacio Gonzales controló que no
               </text>
-              <text x="135" y="593" fill="#94a3b8" fontSize="10.5">
-                Corte de suministros
+              <text x="125" y="596" fill="#e2e8f0" fontSize="10" fontWeight="semibold">
+                quede nadie en el pasillo antes de evacuar
               </text>
-              <text x="135" y="611" fill="#cbd5e1" fontSize="10" fontStyle="italic">
-                Planillas de asistencia
+              <text x="125" y="618" fill="#94a3b8" fontSize="9.5" fontStyle="italic">
+                Cierre de puertas y corte de suministros
               </text>
             </g>
 
             {/* ======================================================== */}
-            {/* ZONA CRÍTICA: DESEMBOQUE FRENTE A SECRETARÍA (CUELLO DE BOTELLA) */}
+            {/* ZONA CRÍTICA: DESEMBOQUE FRENTE A SECRETARÍA (NO DETENERSE) */}
             {/* ======================================================== */}
             {showBottleneckAlert && (
               <g
                 onClick={() => setSelectedRoom(ROOM_DATA.cuelloBotella)}
                 className="cursor-pointer"
               >
-                {/* Zona achurada de peligro / no detención */}
                 <rect
-                  x="300"
+                  x="295"
                   y="500"
-                  width="90"
+                  width="85"
                   height="75"
                   fill="url(#bottleneckHatch)"
                   stroke="#ef4444"
@@ -549,39 +519,38 @@ export default function EvacuationMap() {
                   strokeDasharray="4 4"
                 />
                 <rect
-                  x="295"
+                  x="290"
                   y="492"
-                  width="100"
+                  width="95"
                   height="16"
                   rx="3"
                   fill="#ef4444"
                 />
-                <text x="345" y="504" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="900" fontFamily="monospace">
+                <text x="337" y="504" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="900" fontFamily="monospace">
                   ¡NO DETENERSE!
                 </text>
               </g>
             )}
 
             {/* ======================================================== */}
-            {/* RAMPA DE EVACUACIÓN CURVA / INCLINADA INFERIOR */}
+            {/* RAMPA INFERIOR: SUBE DESDE SUBSUELO, DOBLA Y SIGUE SUBIENDO */}
             {/* ======================================================== */}
             <g
               onClick={() => setSelectedRoom(ROOM_DATA.rampa)}
               className="cursor-pointer transition-all duration-300"
             >
-              {/* Estructura de la rampa inclinada ascendente hacia el exterior */}
-              {/* Coordenadas basadas fielmente en el plano CAD sketch del usuario */}
+              {/* Tramo 1 de la rampa inclinada: sube hacia la derecha */}
               <polygon
-                points="390,520 660,490 660,545 370,580"
+                points="380,520 670,490 670,545 365,580"
                 fill="url(#rampStripes)"
                 stroke="#10b981"
                 strokeWidth={selectedRoom.id === 'rampa' ? '3' : '2'}
               />
-              {/* Pasamanos / Divisor central de carril en la rampa */}
+              {/* Línea divisoria central del carril de subida */}
               <line
-                x1="380"
+                x1="375"
                 y1="550"
-                x2="630"
+                x2="650"
                 y2="518"
                 stroke="#10b981"
                 strokeWidth="2"
@@ -589,33 +558,72 @@ export default function EvacuationMap() {
               />
 
               {/* Indicador de sentido: MANTENER LA DERECHA */}
-              <rect x="420" y="555" width="210" height="22" rx="4" fill="rgba(16, 185, 129, 0.9)" />
-              <text x="525" y="570" textAnchor="middle" fill="#020617" fontSize="10.5" fontWeight="900" fontFamily="monospace">
+              <rect x="420" y="555" width="200" height="22" rx="4" fill="rgba(16, 185, 129, 0.9)" />
+              <text x="520" y="570" textAnchor="middle" fill="#020617" fontSize="10.5" fontWeight="900" fontFamily="monospace">
                 MANTENER LA DERECHA &gt;&gt;&gt;
               </text>
 
-              {/* Retorno o desembarco exterior */}
-              <rect
-                x="660"
-                y="480"
-                width="180"
-                height="80"
-                rx="6"
-                fill="rgba(16, 185, 129, 0.15)"
+              {/* TRAMO 2: LA RAMPA DOBLA Y SIGUE SUBIENDO HACIA ARRIBA / EXTERIOR */}
+              <path
+                d="M 670 490 L 730 490 C 755 490 755 420 730 420 L 670 420 L 670 470 C 670 470 690 470 690 455 C 690 445 680 445 670 445 Z"
+                fill="url(#rampTurnStripes)"
                 stroke="#10b981"
                 strokeWidth="2"
-                strokeDasharray="5 3"
               />
-              <circle cx="685" cy="520" r="14" fill="#10b981" />
-              <text x="685" y="525" textAnchor="middle" fill="#020617" fontSize="12" fontWeight="900">
-                P
+
+              {/* Tramo superior de la rampa que continúa subiendo */}
+              <polygon
+                points="670,420 860,395 860,445 670,470"
+                fill="url(#rampStripes)"
+                stroke="#10b981"
+                strokeWidth="2"
+              />
+
+              {/* Cartel explicativo de la rampa doblando */}
+              <rect
+                x="675"
+                y="485"
+                width="220"
+                height="65"
+                rx="6"
+                fill="rgba(15, 23, 42, 0.95)"
+                stroke="#10b981"
+                strokeWidth="1.5"
+              />
+              <text x="685" y="505" fill="#34d399" fontSize="11" fontWeight="900" fontFamily="monospace">
+                ▲ LA RAMPA DOBLA AQUÍ
               </text>
-              <text x="710" y="515" fill="#f8fafc" fontSize="13" fontWeight="bold">
-                PATIO EXTERIOR
+              <text x="685" y="523" fill="#f8fafc" fontSize="11" fontWeight="bold">
+                Y CONTINÚA SUBIENDO
               </text>
-              <text x="710" y="533" fill="#34d399" fontSize="11" fontWeight="bold" fontFamily="monospace">
-                PUNTO DE ENCUENTRO SEGURO
+              <text x="685" y="540" fill="#94a3b8" fontSize="10">
+                Hacia salida al nivel exterior
               </text>
+
+              {/* Indicador de destino final: PLAYÓN DE EDUCACIÓN FÍSICA */}
+              <g transform="translate(685, 335)">
+                <rect
+                  x="0"
+                  y="0"
+                  width="210"
+                  height="50"
+                  rx="6"
+                  fill="rgba(16, 185, 129, 0.15)"
+                  stroke="#10b981"
+                  strokeWidth="2"
+                  strokeDasharray="4 3"
+                />
+                <circle cx="20" cy="25" r="11" fill="#10b981" />
+                <text x="20" y="29" textAnchor="middle" fill="#020617" fontSize="10" fontWeight="900">
+                  PR
+                </text>
+                <text x="38" y="21" fill="#ffffff" fontSize="11" fontWeight="bold">
+                  PLAYÓN EDUCACIÓN FÍSICA
+                </text>
+                <text x="38" y="37" fill="#34d399" fontSize="9.5" fontWeight="bold" fontFamily="monospace">
+                  PUNTO DE REUNIÓN (AFUERAS)
+                </text>
+              </g>
             </g>
 
             {/* ======================================================== */}
@@ -623,25 +631,22 @@ export default function EvacuationMap() {
             {/* ======================================================== */}
             {showFlow && (
               <g className="pointer-events-none">
-                {/* Flujo Paso 1: Salida de Aula 11 hacia pasillo y descenso */}
+                {/* Flujo Paso 1: Salida de Aula Comunicaciones por pasillo */}
                 {(activeStep === 'all' || activeStep === '1') && (
-                  <g>
-                    <path
-                      d="M 280 155 L 360 155 L 360 520"
-                      fill="none"
-                      stroke="#10b981"
-                      strokeWidth="3.5"
-                      strokeDasharray="8 6"
-                      markerEnd="url(#arrowGreen)"
-                      className="animate-pulse"
-                    />
-                  </g>
+                  <path
+                    d="M 270 155 L 360 155 L 360 520"
+                    fill="none"
+                    stroke="#10b981"
+                    strokeWidth="3.5"
+                    strokeDasharray="8 6"
+                    markerEnd="url(#arrowGreen)"
+                    className="animate-pulse"
+                  />
                 )}
 
-                {/* Flujo Paso 2: Salida de Aula 12 y PAICOR hacia pasillo */}
+                {/* Flujo Paso 2: Salida de 5to C y Laboratorio */}
                 {(activeStep === 'all' || activeStep === '2') && (
                   <g>
-                    {/* Desde Aula 12 */}
                     <path
                       d="M 430 155 L 360 155 L 360 530"
                       fill="none"
@@ -650,30 +655,20 @@ export default function EvacuationMap() {
                       strokeDasharray="8 6"
                       markerEnd="url(#arrowAmber)"
                     />
-                    {/* Desde Aula Subsuelo */}
                     <path
-                      d="M 430 285 L 360 285"
+                      d="M 430 295 L 360 295 L 360 535"
                       fill="none"
                       stroke="#f59e0b"
-                      strokeWidth="2.5"
-                      strokeDasharray="6 4"
-                      markerEnd="url(#arrowAmber)"
-                    />
-                    {/* Desde Sector PAICOR */}
-                    <path
-                      d="M 430 435 L 360 435 L 360 535"
-                      fill="none"
-                      stroke="#f59e0b"
-                      strokeWidth="3.5"
+                      strokeWidth="3"
                       strokeDasharray="8 6"
                       markerEnd="url(#arrowAmber)"
                     />
                   </g>
                 )}
 
-                {/* Flujo en Rampa: Giro desde el pasillo hacia la rampa y subida por carril derecho */}
+                {/* Flujo en Rampa: subida, curva y continuación hacia el playón */}
                 <path
-                  d="M 360 540 Q 370 565 420 562 L 660 525 L 700 525"
+                  d="M 360 540 Q 370 565 420 562 L 670 525 Q 730 520 730 455 Q 730 430 680 430 L 670 435 L 820 415"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="4"
@@ -682,10 +677,10 @@ export default function EvacuationMap() {
                   className="animate-pulse"
                 />
 
-                {/* Flujo Paso 3: Dirección y Secretaría */}
+                {/* Flujo Paso 3: Dirección y Secretaría (tras confirmación de pasillo) */}
                 {(activeStep === 'all' || activeStep === '3') && (
                   <path
-                    d="M 270 555 L 350 555 Q 370 565 420 562"
+                    d="M 275 555 L 350 555 Q 370 565 420 562"
                     fill="none"
                     stroke="#38bdf8"
                     strokeWidth="3"
@@ -701,20 +696,13 @@ export default function EvacuationMap() {
             {/* ======================================================== */}
             {showEquipment && (
               <g className="pointer-events-none">
-                {/* Extintores de Incendio (ABC) */}
                 <g transform="translate(310, 110)">
                   <circle cx="8" cy="8" r="9" fill="#ef4444" />
                   <text x="8" y="11" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">
                     E
                   </text>
                 </g>
-                <g transform="translate(400, 230)">
-                  <circle cx="8" cy="8" r="9" fill="#ef4444" />
-                  <text x="8" y="11" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">
-                    E
-                  </text>
-                </g>
-                <g transform="translate(310, 390)">
+                <g transform="translate(400, 240)">
                   <circle cx="8" cy="8" r="9" fill="#ef4444" />
                   <text x="8" y="11" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">
                     E
@@ -727,16 +715,11 @@ export default function EvacuationMap() {
                   </text>
                 </g>
 
-                {/* Luces de Emergencia Autónomas (LED) */}
                 <g transform="translate(352, 90)">
                   <rect x="0" y="0" width="16" height="8" rx="2" fill="#eab308" />
                   <line x1="8" y1="8" x2="8" y2="15" stroke="#eab308" strokeWidth="1.5" strokeDasharray="2 1" />
                 </g>
-                <g transform="translate(352, 230)">
-                  <rect x="0" y="0" width="16" height="8" rx="2" fill="#eab308" />
-                  <line x1="8" y1="8" x2="8" y2="15" stroke="#eab308" strokeWidth="1.5" strokeDasharray="2 1" />
-                </g>
-                <g transform="translate(352, 370)">
+                <g transform="translate(352, 240)">
                   <rect x="0" y="0" width="16" height="8" rx="2" fill="#eab308" />
                   <line x1="8" y1="8" x2="8" y2="15" stroke="#eab308" strokeWidth="1.5" strokeDasharray="2 1" />
                 </g>
@@ -745,8 +728,7 @@ export default function EvacuationMap() {
                   <line x1="8" y1="8" x2="8" y2="15" stroke="#eab308" strokeWidth="1.5" strokeDasharray="2 1" />
                 </g>
 
-                {/* Botiquín de Primeros Auxilios */}
-                <g transform="translate(130, 600)">
+                <g transform="translate(125, 600)">
                   <rect x="0" y="0" width="16" height="16" rx="3" fill="#10b981" />
                   <path d="M 8 3 L 8 13 M 3 8 L 13 8" stroke="#ffffff" strokeWidth="2.5" />
                 </g>
@@ -754,26 +736,25 @@ export default function EvacuationMap() {
             )}
 
             {/* LEYENDA TÉCNICA RÁPIDA EN ESQUINA DEL SVG */}
-            <g transform="translate(40, 640)" className="pointer-events-none">
-              <rect x="0" y="0" width="560" height="50" rx="6" fill="rgba(10, 17, 34, 0.9)" stroke="#1e293b" />
-              {/* Ítems de la leyenda */}
-              <circle cx="20" cy="25" r="5" fill="#ef4444" />
-              <text x="32" y="29" fill="#cbd5e1" fontSize="10.5">
+            <g transform="translate(40, 650)" className="pointer-events-none">
+              <rect x="0" y="0" width="580" height="45" rx="6" fill="rgba(10, 17, 34, 0.9)" stroke="#1e293b" />
+              <circle cx="20" cy="22" r="5" fill="#ef4444" />
+              <text x="32" y="26" fill="#cbd5e1" fontSize="10">
                 Extintor ABC
               </text>
 
-              <rect x="110" y="21" width="12" height="8" rx="2" fill="#eab308" />
-              <text x="128" y="29" fill="#cbd5e1" fontSize="10.5">
-                Luz de Emergencia
+              <rect x="110" y="18" width="12" height="8" rx="2" fill="#eab308" />
+              <text x="128" y="26" fill="#cbd5e1" fontSize="10">
+                Luz Emergencia
               </text>
 
-              <line x1="240" y1="25" x2="265" y2="25" stroke="#10b981" strokeWidth="3" strokeDasharray="4 2" />
-              <text x="275" y="29" fill="#cbd5e1" fontSize="10.5">
-                Ruta de Escape
+              <line x1="230" y1="22" x2="255" y2="22" stroke="#10b981" strokeWidth="3" strokeDasharray="4 2" />
+              <text x="265" y="26" fill="#cbd5e1" fontSize="10">
+                Ruta de Escape (Rampa Sube y Dobla)
               </text>
 
-              <rect x="370" y="19" width="12" height="12" fill="url(#bottleneckHatch)" stroke="#ef4444" strokeWidth="1" />
-              <text x="390" y="29" fill="#f87171" fontSize="10.5" fontWeight="bold">
+              <rect x="445" y="16" width="12" height="12" fill="url(#bottleneckHatch)" stroke="#ef4444" strokeWidth="1" />
+              <text x="465" y="26" fill="#f87171" fontSize="10" fontWeight="bold">
                 Zona No Detención
               </text>
             </g>
@@ -808,7 +789,7 @@ export default function EvacuationMap() {
                 <Icon icon="mdi:alert-decagram-outline" className="text-2xl flex-shrink-0 text-amber-400 mt-0.5" />
                 <div>
                   <div className="text-[11px] font-bold font-mono uppercase tracking-wider text-amber-300 mb-0.5">
-                    Consigna Obligatoria
+                    Consigna Operativa de Evacuación
                   </div>
                   <div className="text-xs leading-snug">
                     {selectedRoom.criticalNotice}
@@ -817,34 +798,24 @@ export default function EvacuationMap() {
               </div>
             )}
 
-            {/* TABLA DE PARÁMETROS OPERATIVOS */}
+            {/* PARÁMETROS OPERATIVOS EXACTOS (SIN AFORO Y SIN TIEMPO SEGÚN SOLICITUD) */}
             <div className="space-y-3 font-mono text-xs">
               <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80 flex items-center justify-between">
                 <span className="text-slate-400 flex items-center gap-1.5">
-                  <Icon icon="mdi:account-group" className="text-slate-300 text-sm" />
-                  Aforo Nominal:
+                  <Icon icon="mdi:floor-plan" className="text-slate-300 text-sm" />
+                  Ubicación Edilicia:
                 </span>
                 <span className="font-bold text-white text-right">
-                  {selectedRoom.capacity}
-                </span>
-              </div>
-
-              <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80 flex items-center justify-between">
-                <span className="text-slate-400 flex items-center gap-1.5">
-                  <Icon icon="mdi:timer-sand" className="text-slate-300 text-sm" />
-                  Tiempo Estimado:
-                </span>
-                <span className="font-bold text-emerald-400 text-right">
-                  {selectedRoom.timeEst}
+                  {selectedRoom.level}
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80 flex flex-col gap-1">
                 <span className="text-slate-400 flex items-center gap-1.5">
-                  <Icon icon="mdi:shield-account" className="text-slate-300 text-sm" />
-                  Responsable del Desalojo:
+                  <Icon icon="mdi:account-badge-outline" className="text-slate-300 text-sm" />
+                  Responsable Asignado:
                 </span>
-                <span className="font-bold text-slate-200">
+                <span className="font-bold text-emerald-400">
                   {selectedRoom.responsible}
                 </span>
               </div>
@@ -852,10 +823,20 @@ export default function EvacuationMap() {
               <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80 flex flex-col gap-1">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <Icon icon="mdi:routes" className="text-slate-300 text-sm" />
-                  Vía de Escape Directa:
+                  Vía de Escape Primaria:
                 </span>
                 <span className="text-slate-200 text-[11px] leading-relaxed">
                   {selectedRoom.route}
+                </span>
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80 flex flex-col gap-1">
+                <span className="text-slate-400 flex items-center gap-1.5">
+                  <Icon icon="mdi:flag-checkered" className="text-slate-300 text-sm" />
+                  Punto de Reunión Final:
+                </span>
+                <span className="text-emerald-300 font-bold text-[11px] leading-relaxed">
+                  {selectedRoom.destination}
                 </span>
               </div>
             </div>
@@ -875,27 +856,27 @@ export default function EvacuationMap() {
                     : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                 }`}
               >
-                1. Aula 11 (Comun.)
+                1. Aula Comunicaciones
               </button>
               <button
-                onClick={() => setSelectedRoom(ROOM_DATA.aula12)}
+                onClick={() => setSelectedRoom(ROOM_DATA.aula5toC)}
                 className={`px-2.5 py-1.5 rounded-lg text-left text-[11px] font-bold border transition-all ${
-                  selectedRoom.id === 'aula12'
+                  selectedRoom.id === 'aula5toC'
                     ? 'bg-amber-500/20 border-amber-500 text-amber-300'
                     : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                 }`}
               >
-                2. Aula 5° B (12)
+                2. Aula 5to C (Subsuelo)
               </button>
               <button
-                onClick={() => setSelectedRoom(ROOM_DATA.paicor)}
+                onClick={() => setSelectedRoom(ROOM_DATA.laboratorio)}
                 className={`px-2.5 py-1.5 rounded-lg text-left text-[11px] font-bold border transition-all ${
-                  selectedRoom.id === 'paicor'
+                  selectedRoom.id === 'laboratorio'
                     ? 'bg-amber-500/20 border-amber-500 text-amber-300'
                     : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                 }`}
               >
-                2. Comedor PAICOR
+                2. Laboratorio (7mo)
               </button>
               <button
                 onClick={() => setSelectedRoom(ROOM_DATA.direccion)}
@@ -905,7 +886,7 @@ export default function EvacuationMap() {
                     : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                 }`}
               >
-                3. Dirección & Secr.
+                3. Dirección y Secretaría
               </button>
               <button
                 onClick={() => setSelectedRoom(ROOM_DATA.rampa)}
@@ -915,7 +896,7 @@ export default function EvacuationMap() {
                     : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                 }`}
               >
-                Rampa Exterior
+                Rampa (Sube y Dobla)
               </button>
               <button
                 onClick={() => setSelectedRoom(ROOM_DATA.cuelloBotella)}

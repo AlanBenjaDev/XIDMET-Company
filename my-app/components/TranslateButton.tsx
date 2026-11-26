@@ -107,9 +107,9 @@ export const diccionario = {
 
       // Proyecto 7
       p7Nombre: "SEGURIDAD EDILICIA & PROTOCOLOS",
-      p7Subtitulo: "Plan de Evacuación: Subsuelo, PAICOR y Administración",
+      p7Subtitulo: "Plan de Evacuación: Subsuelo, Laboratorio y Administración",
       p7Descripcion: "Protocolo de Evacuación Escalonada y Esquema Técnico de Salida",
-      p7Texto: "Diseño e implementación de protocolo de desalojo seguro y escalonado ante emergencias, análisis de cuellos de botella en rampa exterior y señalización reglamentaria.",
+      p7Texto: "Protocolo de desalojo seguro y escalonado ante emergencias: vía primaria por pasillo hacia la rampa ascendente que dobla hacia el Playón de Educación Física (afueras del colegio), control de cuellos de botella y brigada.",
       btnVerEvacuacion: "Ver Protocolo y Plano de Evacuación"
     },
     performance: {
@@ -244,9 +244,9 @@ export const diccionario = {
 
       // Project 7
       p7Nombre: "BUILDING SAFETY & PROTOCOLS",
-      p7Subtitulo: "Evacuation Plan: Basement, PAICOR & Administration",
+      p7Subtitulo: "Evacuation Plan: Basement, Laboratory & Administration",
       p7Descripcion: "Staggered Evacuation Protocol & Technical Exit Schematic",
-      p7Texto: "Design and execution of safe staggered evacuation protocol during emergencies, bottleneck analysis at the exterior ramp, and regulatory signage.",
+      p7Texto: "Safe and staggered emergency evacuation protocol: primary escape path via hallway to the climbing ramp that turns towards the Physical Education Sports Field outside the school, bottleneck control, and evacuation brigade.",
       btnVerEvacuacion: "View Evacuation Plan & Protocol"
     },
     performance: {
