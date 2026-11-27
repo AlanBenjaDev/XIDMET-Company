@@ -22,7 +22,7 @@ export default function Equipo() {
       nombre: 'Federico Sanchez',
       rol: t.equipo.rolFederico, // "GESTIÓN DE COSTOS"
       especialidad: isEn ? 'Budgets & Cost Analysis' : 'Cómputo & Presupuestos',
-      cvUrl: '/cv/CV-Federico-Sanchez.pdf',
+      cvUrl: 'https://drive.google.com/file/d/1VV5hHw0HaAfxeSylf3h2_HW7mlrNVZj9/view?usp=drive_link',
       icon: 'mdi:finance',
       highlight: false,
     },
@@ -30,7 +30,7 @@ export default function Equipo() {
       nombre: 'Ignacio Gonzales',
       rol: t.equipo.rolIgnacio, // "TÉCNICO ESPECIALISTA"
       especialidad: isEn ? 'Electrical & CCTV Assembly' : 'Montaje Eléctrico & CCTV',
-      cvUrl: '/cv/CV-Ignacio-Gonzales.pdf',
+      cvUrl: 'https://drive.google.com/file/d/1BBgC3qTjNLKjk24tFMFKbtN1lBEdlwVT/view?usp=drive_link',
       icon: 'mdi:tools',
       highlight: false,
     },
