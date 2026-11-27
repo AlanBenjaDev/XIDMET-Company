@@ -164,60 +164,84 @@ export default function BlueprintViewer() {
 
   const activo = ambientes[selectedAmb]
 
-  // Coordenadas exactas de las 13 bocas de luz (⊗) según plano CAD
+  // Coordenadas exactas de las 13 bocas de luz (IUG) según plano y presupuesto
+  // 8 Plafones LED interiores 18W (Candela) + 5 Apliques exteriores bidireccionales (GU10)
   const puntosLuz = [
-    { x: 145, y: 85, amb: 'dorm1' as AmbienteId, tipo: 'comb' },
-    { x: 135, y: 205, amb: 'bano1' as AmbienteId, tipo: '1ef' },
-    { x: 135, y: 280, amb: 'bano2' as AmbienteId, tipo: '1ef' },
-    { x: 145, y: 395, amb: 'dorm2' as AmbienteId, tipo: 'comb' },
-    // Galería (2)
-    { x: 255, y: 95, amb: 'galeria' as AmbienteId, tipo: 'gal' },
-    { x: 335, y: 95, amb: 'galeria' as AmbienteId, tipo: 'gal' },
-    // Estar - Comedor - Cocina (6 en 2 filas de 3)
-    { x: 265, y: 175, amb: 'social' as AmbienteId, tipo: 'soc' },
-    { x: 345, y: 175, amb: 'social' as AmbienteId, tipo: 'soc' },
-    { x: 265, y: 265, amb: 'social' as AmbienteId, tipo: 'soc' },
-    { x: 345, y: 265, amb: 'social' as AmbienteId, tipo: 'soc' },
-    { x: 265, y: 355, amb: 'social' as AmbienteId, tipo: 'soc' },
-    { x: 345, y: 355, amb: 'social' as AmbienteId, tipo: 'soc' },
-    // Exterior derecha (1)
-    { x: 432, y: 155, amb: 'exterior' as AmbienteId, tipo: 'ext' },
+    // 8 Plafones LED Interiores de 18 W (uno por ambiente / sub-ambiente):
+    { x: 142, y: 95, amb: 'dorm1' as AmbienteId, tipo: 'plafon', label: 'Dormitorio 1 (18W cálida)' },
+    { x: 125, y: 194, amb: 'bano1' as AmbienteId, tipo: 'plafon', label: 'Baño 1 (18W neutra)' },
+    { x: 125, y: 272, amb: 'bano2' as AmbienteId, tipo: 'plafon', label: 'Baño 2 (18W neutra)' },
+    { x: 142, y: 375, amb: 'dorm2' as AmbienteId, tipo: 'plafon', label: 'Dormitorio 2 (18W cálida)' },
+    { x: 205, y: 232, amb: 'social' as AmbienteId, tipo: 'plafon', label: 'Hall de paso (18W comb.)' },
+    // Estar - Comedor - Cocina: EXACTAMENTE 3 plafones (uno por sub-ambiente)
+    { x: 310, y: 180, amb: 'social' as AmbienteId, tipo: 'plafon', label: 'Estar (18W cálida, comb.)' },
+    { x: 310, y: 265, amb: 'social' as AmbienteId, tipo: 'plafon', label: 'Comedor (18W cálida, simple)' },
+    { x: 310, y: 375, amb: 'social' as AmbienteId, tipo: 'plafon', label: 'Cocina (18W neutra, simple)' },
+
+    // 5 Apliques LED Exteriores Bidireccionales GU10 (4 en Galería: frente norte y este; 1 en Ingreso):
+    { x: 270, y: 52, amb: 'galeria' as AmbienteId, tipo: 'aplique', label: 'Galería Frente Norte 1 (Aplique)' },
+    { x: 350, y: 52, amb: 'galeria' as AmbienteId, tipo: 'aplique', label: 'Galería Frente Norte 2 (Aplique)' },
+    { x: 395, y: 75, amb: 'galeria' as AmbienteId, tipo: 'aplique', label: 'Galería Frente Este 1 (Aplique)' },
+    { x: 395, y: 115, amb: 'galeria' as AmbienteId, tipo: 'aplique', label: 'Galería Frente Este 2 (Aplique)' },
+    { x: 432, y: 155, amb: 'exterior' as AmbienteId, tipo: 'aplique', label: 'Ingreso Principal (Aplique)' },
   ]
 
-  // Llaves de punto/combinación del plano CAD
+  // Llaves de punto/combinación del plano CAD (13 módulos: 9 simples + 4 de combinación)
   const llavesLuz = [
-    { x: 92, y: 80, label: 'Comb.' },
-    { x: 120, y: 172, label: '1 Ef.' },
-    { x: 120, y: 248, label: '1 Ef.' },
-    { x: 92, y: 365, label: 'Comb.' },
-    { x: 382, y: 162, label: '2 Ef.' },
-    { x: 388, y: 265, label: '2 Ef.' },
-    { x: 382, y: 345, label: '2 Ef.' },
+    // Estar (2 combinación: lado acceso este y lado hall)
+    { x: 388, y: 148, label: 'Comb.' },
+    { x: 235, y: 190, label: 'Comb.' },
+    // Comedor (1 simple)
+    { x: 235, y: 228, label: '1 Ef.' },
+    // Cocina (1 simple)
+    { x: 235, y: 320, label: '1 Ef.' },
+    // Hall de paso (2 combinación: extremos)
+    { x: 205, y: 165, label: 'Comb.' },
+    { x: 205, y: 300, label: 'Comb.' },
+    // Dormitorio 1 (1 simple)
+    { x: 95, y: 70, label: '1 Ef.' },
+    // Dormitorio 2 (1 simple)
+    { x: 95, y: 345, label: '1 Ef.' },
+    // Baño 1 (1 simple)
+    { x: 120, y: 165, label: '1 Ef.' },
+    // Baño 2 (1 simple)
+    { x: 120, y: 242, label: '1 Ef.' },
+    // Galería (2 simples: una por frente este y una por frente norte)
+    { x: 388, y: 65, label: '1 Ef.' },
+    { x: 388, y: 125, label: '1 Ef.' },
+    // Ingreso (1 simple junto a puerta)
+    { x: 418, y: 145, label: '1 Ef.' },
   ]
 
-  // Coordenadas exactas de los 15 tomacorrientes (⊐) según plano CAD
+  // Coordenadas exactas de los 15 tomacorrientes TUG (+ 2 módulos fijos) según plano y presupuesto
   const puntosTomas = [
-    // Dormitorio 1 (2)
-    { x: 155, y: 58, amb: 'dorm1' as AmbienteId },
-    { x: 76, y: 125, amb: 'dorm1' as AmbienteId },
-    // Baño 1 (1)
-    { x: 162, y: 215, amb: 'bano1' as AmbienteId },
-    // Baño 2 (1)
-    { x: 162, y: 270, amb: 'bano2' as AmbienteId },
-    // Dormitorio 2 (2)
-    { x: 76, y: 395, amb: 'dorm2' as AmbienteId },
-    { x: 155, y: 434, amb: 'dorm2' as AmbienteId },
-    // Galería (2 sobre muro divisor)
-    { x: 245, y: 128, amb: 'galeria' as AmbienteId },
-    { x: 325, y: 128, amb: 'galeria' as AmbienteId },
-    // Estar - Comedor - Cocina (7)
-    { x: 245, y: 148, amb: 'social' as AmbienteId },
-    { x: 288, y: 148, amb: 'social' as AmbienteId },
-    { x: 375, y: 148, amb: 'social' as AmbienteId },
-    { x: 242, y: 345, amb: 'social' as AmbienteId },
-    { x: 242, y: 372, amb: 'social' as AmbienteId },
-    { x: 388, y: 372, amb: 'social' as AmbienteId },
-    { x: 305, y: 434, amb: 'social' as AmbienteId },
+    // Dormitorio 1: 3 tomas TUG (Circuito TUG2)
+    { x: 76, y: 95, amb: 'dorm1' as AmbienteId, label: 'TUG Dorm 1 (Oeste)' },
+    { x: 142, y: 55, amb: 'dorm1' as AmbienteId, label: 'TUG Dorm 1 (Norte)' },
+    { x: 210, y: 95, amb: 'dorm1' as AmbienteId, label: 'TUG Dorm 1 (Este)' },
+
+    // Baño 1: 1 toma TUG (Circuito TUG2)
+    { x: 175, y: 175, amb: 'bano1' as AmbienteId, label: 'TUG Baño 1 (Vanitory)' },
+
+    // Baño 2: 1 toma TUG (Circuito TUG2)
+    { x: 175, y: 255, amb: 'bano2' as AmbienteId, label: 'TUG Baño 2 (Vanitory)' },
+
+    // Dormitorio 2: 3 tomas TUG (Circuito TUG2)
+    { x: 76, y: 380, amb: 'dorm2' as AmbienteId, label: 'TUG Dorm 2 (Oeste)' },
+    { x: 142, y: 435, amb: 'dorm2' as AmbienteId, label: 'TUG Dorm 2 (Sur)' },
+    { x: 210, y: 380, amb: 'dorm2' as AmbienteId, label: 'TUG Dorm 2 (Este)' },
+
+    // Estar - Comedor - Cocina: EXACTAMENTE 7 bocas TUG + 2 módulos fijos (Circuito TUG1)
+    // Estar (2 tomas):
+    { x: 235, y: 155, amb: 'social' as AmbienteId, label: 'TUG Estar (Muro Oeste)' },
+    { x: 388, y: 175, amb: 'social' as AmbienteId, label: 'TUG Estar (Muro Este)' },
+    // Comedor (2 tomas):
+    { x: 235, y: 245, amb: 'social' as AmbienteId, label: 'TUG Comedor (Muro Oeste)' },
+    { x: 388, y: 260, amb: 'social' as AmbienteId, label: 'TUG Comedor (Muro Este)' },
+    // Cocina (3 bocas + 2 módulos fijos en caja doble):
+    { x: 240, y: 345, amb: 'social' as AmbienteId, label: 'TUG Cocina (Mesada)' },
+    { x: 240, y: 385, amb: 'social' as AmbienteId, label: 'TUG Cocina (Doble Módulo Fijo)', doble: true },
+    { x: 320, y: 435, amb: 'social' as AmbienteId, label: 'TUG Cocina (Muro Sur)' },
   ]
 
   return (
@@ -421,8 +445,8 @@ export default function BlueprintViewer() {
                 className="cursor-pointer transition-all"
                 onClick={() => setSelectedAmb('galeria')}
               />
-              <text x="310" y="65" textAnchor="middle" fill="#cbd5e1" fontSize="11" fontWeight="bold">
-                GALERÍA (26 m²)
+              <text x="310" y="65" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontWeight="bold">
+                GALERÍA (45,9 m²)
               </text>
 
               {/* Estar - Comedor - Cocina (abajo derecha) */}
@@ -467,7 +491,7 @@ export default function BlueprintViewer() {
                 </text>
               </g>
 
-              {/* CAPA 1: BOCAS DE ILUMINACIÓN (⊗) Y LLAVES */}
+              {/* CAPA 1: BOCAS DE ILUMINACIÓN (8 Plafones interiores + 5 Apliques exteriores) */}
               {showIlum && (
                 <g>
                   {puntosLuz.map((p, i) => (
@@ -476,31 +500,53 @@ export default function BlueprintViewer() {
                       onClick={() => setSelectedAmb(p.amb)}
                       className="cursor-pointer"
                     >
-                      <circle
-                        cx={p.x}
-                        cy={p.y}
-                        r="8"
-                        fill="#f59e0b"
-                        fillOpacity="0.22"
-                        stroke="#fbbf24"
-                        strokeWidth="1.6"
-                      />
-                      <line
-                        x1={p.x - 5.5}
-                        y1={p.y - 5.5}
-                        x2={p.x + 5.5}
-                        y2={p.y + 5.5}
-                        stroke="#fbbf24"
-                        strokeWidth="1.4"
-                      />
-                      <line
-                        x1={p.x + 5.5}
-                        y1={p.y - 5.5}
-                        x2={p.x - 5.5}
-                        y2={p.y + 5.5}
-                        stroke="#fbbf24"
-                        strokeWidth="1.4"
-                      />
+                      {p.tipo === 'aplique' ? (
+                        /* Aplique exterior bidireccional (GU10) a 2,20 m en muro */
+                        <g>
+                          <rect
+                            x={p.x - 4}
+                            y={p.y - 4}
+                            width="8"
+                            height="8"
+                            rx="1.5"
+                            fill="#f59e0b"
+                            stroke="#fef08a"
+                            strokeWidth="1.2"
+                          />
+                          {/* Haces de luz bidireccional arriba y abajo */}
+                          <line x1={p.x} y1={p.y - 4} x2={p.x} y2={p.y - 8} stroke="#fde047" strokeWidth="1.4" />
+                          <line x1={p.x} y1={p.y + 4} x2={p.x} y2={p.y + 8} stroke="#fde047" strokeWidth="1.4" />
+                        </g>
+                      ) : (
+                        /* Plafón LED cuadrado de techo 18 W (⊗) */
+                        <g>
+                          <circle
+                            cx={p.x}
+                            cy={p.y}
+                            r="7.5"
+                            fill="#f59e0b"
+                            fillOpacity="0.22"
+                            stroke="#fbbf24"
+                            strokeWidth="1.6"
+                          />
+                          <line
+                            x1={p.x - 5}
+                            y1={p.y - 5}
+                            x2={p.x + 5}
+                            y2={p.y + 5}
+                            stroke="#fbbf24"
+                            strokeWidth="1.4"
+                          />
+                          <line
+                            x1={p.x + 5}
+                            y1={p.y - 5}
+                            x2={p.x - 5}
+                            y2={p.y + 5}
+                            stroke="#fbbf24"
+                            strokeWidth="1.4"
+                          />
+                        </g>
+                      )}
                     </g>
                   ))}
 
@@ -509,25 +555,25 @@ export default function BlueprintViewer() {
                       <circle
                         cx={ll.x}
                         cy={ll.y}
-                        r="3.2"
+                        r="3"
                         fill="#020617"
                         stroke="#fde047"
-                        strokeWidth="1.3"
+                        strokeWidth="1.2"
                       />
                       <line
-                        x1={ll.x + 2.5}
-                        y1={ll.y + 2}
-                        x2={ll.x + 8}
-                        y2={ll.y + 6}
+                        x1={ll.x + 2}
+                        y1={ll.y + 1.5}
+                        x2={ll.x + 7}
+                        y2={ll.y + 5}
                         stroke="#fde047"
-                        strokeWidth="1.2"
+                        strokeWidth="1.1"
                       />
                     </g>
                   ))}
                 </g>
               )}
 
-              {/* CAPA 2: TOMACORRIENTES (⊐) */}
+              {/* CAPA 2: TOMACORRIENTES (15 Bocas TUG + 2 módulos fijos) */}
               {showTomas && (
                 <g>
                   {puntosTomas.map((t, i) => (
@@ -539,13 +585,23 @@ export default function BlueprintViewer() {
                       <rect
                         x={t.x - 4.5}
                         y={t.y - 4.5}
-                        width="9"
+                        width={(t as { doble?: boolean }).doble ? 14 : 9}
                         height="9"
                         rx="2"
                         fill="#0284c7"
                         stroke="#38bdf8"
                         strokeWidth="1.4"
                       />
+                      {(t as { doble?: boolean }).doble && (
+                        <line
+                          x1={t.x + 2.5}
+                          y1={t.y - 4.5}
+                          x2={t.x + 2.5}
+                          y2={t.y + 4.5}
+                          stroke="#38bdf8"
+                          strokeWidth="1"
+                        />
+                      )}
                     </g>
                   ))}
                 </g>
@@ -626,22 +682,26 @@ export default function BlueprintViewer() {
 
           {/* LEYENDA DE SIMBOLOGÍA */}
           <div className="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-400">
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full bg-amber-400/30 border border-amber-400 inline-block" />
-                Boca Luz (13)
+                8 Plafones LED (18W)
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-3 bg-amber-500 border border-yellow-200 inline-block rounded-xs" />
+                5 Apliques Ext. (Bidirecc.)
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-sm bg-sky-600 border border-sky-300 inline-block" />
-                Toma TUG (15)
+                15 Tomas TUG (+2 mod.)
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-sm bg-emerald-500 inline-block" />
-                TPG / Portón
+                TPG / Tablero
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full bg-purple-500 inline-block" />
-                Cámara / Alarma
+                CCTV / Alarma
               </span>
             </div>
             <span className="text-slate-500">
@@ -722,15 +782,15 @@ export default function BlueprintViewer() {
           <div className="pt-4 border-t border-slate-800 grid grid-cols-3 gap-2 text-center font-mono">
             <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-base font-black text-amber-400">13</div>
-              <div className="text-[10px] text-slate-400 uppercase">Bocas Luz</div>
+              <div className="text-[10px] text-slate-400 uppercase leading-tight">8 Plafones + 5 Apliques</div>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-base font-black text-sky-400">15</div>
-              <div className="text-[10px] text-slate-400 uppercase">Tomas TUG</div>
+              <div className="text-[10px] text-slate-400 uppercase leading-tight">Tomas TUG (+2 mod.)</div>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-              <div className="text-base font-black text-emerald-400">28+3</div>
-              <div className="text-[10px] text-slate-400 uppercase">Total + Dedic.</div>
+              <div className="text-base font-black text-emerald-400">3</div>
+              <div className="text-[10px] text-slate-400 uppercase leading-tight">Tomas TUE Dedicados</div>
             </div>
           </div>
         </div>
